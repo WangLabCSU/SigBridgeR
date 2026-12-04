@@ -391,6 +391,39 @@ is_counts_matrix_cpp <- function(initialized_matrix, verbose = FALSE, integer_to
     .Call(`_SigBridgeR_is_counts_matrix_cpp`, initialized_matrix, verbose, integer_tol, min_integer_fraction)
 }
 
+setup_parallel_executor <- function(executor) {
+    .Call(`_SigBridgeR_setup_parallel_executor`, executor)
+}
+
+#' Two smallest unique non-zero values of the first `max_cells` non-empty cells
+#' (for auto_detect).
+#' @keywords internal
+first_two_cpp <- function(x, by_col, max_cells = 100L) {
+    .Call(`_SigBridgeR_first_two_cpp`, x, by_col, max_cells)
+}
+
+#' Select (base, cont) by voting over the first 100 non-empty cells.
+#' Returns c(base, cont) or NA when no candidate succeeds.
+#' @keywords internal
+select_base_cpp <- function(x, by_col, bases, conts, cutoff, reg, f16) {
+    .Call(`_SigBridgeR_select_base_cpp`, x, by_col, bases, conts, cutoff, reg, f16)
+}
+
+#' Denormalize every cell. Returns the CSC/CSR-style triplet of the cell-major
+#' result. This compatibility wrapper uses one group and one thread.
+#' @keywords internal
+unscale_cpp <- function(x, by_col, base, cont, cutoff, reg, f16, rint, drop) {
+    .Call(`_SigBridgeR_unscale_cpp`, x, by_col, base, cont, cutoff, reg, f16, rint, drop)
+}
+
+#' Select parameters per group and denormalize in one C++ call. `auto_fit` is
+#' called only for groups requiring optimization; all R callbacks finish before
+#' the parallel section starts.
+#' @keywords internal
+denormalize_cpp <- function(x, by_col, group_id, bases, conts, fit_auto, auto_fallback, auto_fit, cutoff, reg, f16, rint, drop, nthreads, nnz_hint) {
+    .Call(`_SigBridgeR_denormalize_cpp`, x, by_col, group_id, bases, conts, fit_auto, auto_fallback, auto_fit, cutoff, reg, f16, rint, drop, nthreads, nnz_hint)
+}
+
 #' Combine Votes Using Per-Voter Weights
 #'
 #' @param vote_data Character matrix of votes, one row per cell and one
@@ -689,5 +722,63 @@ normalize_metric <- function(x, invert = FALSE) {
 #'
 resolve_param_case <- function(dots, canonical, env, lower_inner = FALSE) {
     .Call(`_SigBridgeR_resolve_param_case`, dots, canonical, env, lower_inner)
+}
+
+#' Resolve `...` Names Against Canonical Scalar Parameter Names
+#'
+#' A variant of [resolve_param_case()] for parameters that are **not** lists
+#' (scalars, vectors, functions, ...). Matches the names of a captured `...`
+#' list against a set of canonical parameter names, ignoring case, and
+#' assigns the matched values directly into the calling frame. Matched
+#' elements are dropped from the returned list, so the caller can forward
+#' what is left as genuine `...`.
+#'
+#' @details
+#' * Matching is case-insensitive on the **ASCII** range only, and is
+#'   otherwise exact: `foo_bar` does not match `foo-bar`. If `canonical`
+#'   contains several names that differ only in case, the first one wins.
+#' * Values are assigned as is, without any type check or merging: passing
+#'   `A = 4` to a function with formal `a = 3` makes `a` equal to `4` in the
+#'   function body. The current value of the canonical parameter is never
+#'   read, so its promise is not forced.
+#' * When several supplied names match the same canonical parameter, they
+#'   are processed in order, so the last one wins.
+#' * Elements of `dots` that are unnamed, or whose name is `NA` or `""`, are
+#'   never matched and are returned unchanged.
+#' * If `dots` has no names at all, it is returned as is without any work.
+#' * Unmatched elements are shared with the input, not copied.
+#'
+#' @param dots A list, typically `list(...)` from the calling function. Its
+#'   names are compared against `canonical`.
+#' @param canonical A character vector of canonical parameter names, typically
+#'   `rlang::fn_fmls_names()`. The exact spelling of a matched entry is used as
+#'   the name of the variable assigned in `env`.
+#' @param env An environment, typically `rlang::current_env()`, in which the
+#'   canonical parameters live. Matched parameters are written here; they are
+#'   not part of the returned list.
+#'
+#' @return A named list holding the elements of `dots` that were not matched,
+#'   in their original order. Its length may be zero.
+#'
+#' @examples
+#' \dontrun{
+#' f <- function(a = 3, ...) {
+#'   dots <- resolve_param_case0(
+#'     dots = list(...),
+#'     canonical = rlang::fn_fmls_names(),
+#'     env = rlang::current_env()
+#'   )
+#'   list(a = a, dots = dots)
+#' }
+#'
+#' # `A` matches `a`; `a` becomes 4, `extra` is left over
+#' f(A = 4, extra = 1) |> str()
+#' }
+#'
+#' @seealso [resolve_param_case()]
+#' @keywords internal
+#'
+resolve_param_case0 <- function(dots, canonical, env) {
+    .Call(`_SigBridgeR_resolve_param_case0`, dots, canonical, env)
 }
 

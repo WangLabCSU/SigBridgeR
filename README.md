@@ -35,9 +35,13 @@ SigBridgeR integrates multiple algorithms, using single-cell RNA sequencing data
 
 ## 🔧 Installatation
 
-We recommend installing the stable branch `version3` from GitHub .
+1.  Install the development version 4 from GitHub (Recommended):
 
-1.  Install stable version 3.x (branch `version3`):
+``` r
+pak::pak("WangLabCSU/SigBridgeR")
+```
+
+2.  Install stable version 3.x (branch `version3`):
 
 ``` r
 if (!requireNamespace("pak")) {
@@ -54,16 +58,10 @@ if (!requireNamespace("pak")) {
 pak::pak("WangLabCSU/SigBridgeR@version3")
 ```
 
-2.  Install from r-universe:
+3.  Install from r-universe:
 
 ``` r
 install.packages("SigBridgeR", repos = "https://wanglabcsu.r-universe.dev")
-```
-
-3.  Install the development version 4 (beta) from GitHub:
-
-``` r
-pak::pak("WangLabCSU/SigBridgeR")
 ```
 
 **unnecessary but recommended**:

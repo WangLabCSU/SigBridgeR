@@ -53,6 +53,9 @@
     delay_load = TRUE
   )
 
+  # * Thread-safe R access from tatami parallel sections
+  setup_parallel_executor(beachmat::getExecutor())
+
   # * S7 OOP system
   S7::S7_on_load()
   invisible()
