@@ -4,7 +4,7 @@
 
 <!-- badges: start -->
 
-[![version4:beta](https://img.shields.io/badge/version4-beta-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental) [![Devel_version](https://img.shields.io/badge/devel%20version-4.0.0-orange.svg)](https://github.com/WangLabCSU/SigBridgeR) [![version3:stable](https://img.shields.io/badge/version3-stable-green.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable) [![version3_version](https://img.shields.io/badge/version3-3.8.5-blue.svg)](https://github.com/WangLabCSU/SigBridgeR/tree/version3) [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-8A2BE2)](https://deepwiki.com/WangLabCSU/SigBridgeR) [![Codecov_test_coverage](https://codecov.io/gh/WangLabCSU/SigBridgeR/graph/badge.svg)](https://app.codecov.io/gh/WangLabCSU/SigBridgeR) [![registry_status_badge](https://wanglabcsu.r-universe.dev/badges/:registry)](https://wanglabcsu.r-universe.dev/) [![R-CMD-check](https://github.com/WangLabCSU/SigBridgeR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/WangLabCSU/SigBridgeR/actions/workflows/R-CMD-check.yaml) <!-- badges: end -->
+[![version4:beta](https://img.shields.io/badge/version4-beta-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental) [![Devel_version](https://img.shields.io/badge/devel%20version-4.0.1-orange.svg)](https://github.com/WangLabCSU/SigBridgeR) [![version3:stable](https://img.shields.io/badge/version3-stable-green.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable) [![version3_version](https://img.shields.io/badge/version3-3.8.5-blue.svg)](https://github.com/WangLabCSU/SigBridgeR/tree/version3) [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-8A2BE2)](https://deepwiki.com/WangLabCSU/SigBridgeR) [![Codecov_test_coverage](https://codecov.io/gh/WangLabCSU/SigBridgeR/graph/badge.svg)](https://app.codecov.io/gh/WangLabCSU/SigBridgeR) [![registry_status_badge](https://wanglabcsu.r-universe.dev/badges/:registry)](https://wanglabcsu.r-universe.dev/) [![R-CMD-check](https://github.com/WangLabCSU/SigBridgeR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/WangLabCSU/SigBridgeR/actions/workflows/R-CMD-check.yaml) <!-- badges: end -->
 
 ## 🌐 Overview
 
@@ -404,19 +404,6 @@ print(citation("SigBridgeR"), bibtex = TRUE)
 #>     pages = {23},
 #>     doi = {10.1186/s13073-026-01604-2},
 #>     url = {https://doi.org/10.1186/s13073-026-01604-2},
-#>   }
-#> 
-#>   Benard et al. PhenoMapR: scalable mapping of sample phenotypes to single-cell, spatial, and bulk transcriptomics data. bioRxiv (2026) [PhenoMapR]
-#> 
-#> A BibTeX entry for LaTeX users is
-#> 
-#>   @Article{,
-#>     author = {Brooks A. Benard and Chinmay K. Lalgudi and Armon Azizi and Andrew J. Gentles},
-#>     title = {PhenoMapR: scalable mapping of sample phenotypes to single-cell, spatial, and bulk transcriptomics data},
-#>     journal = {bioRxiv},
-#>     year = {2026},
-#>     doi = {10.64898/2026.09.08.749933},
-#>     url = {https://doi.org/10.64898/2026.09.08.749933},
 #>   }
 ```
 

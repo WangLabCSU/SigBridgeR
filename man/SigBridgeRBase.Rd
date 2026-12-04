@@ -4,7 +4,7 @@
 \alias{SigBridgeRBase}
 \title{SigBridgeRBase: Abstract Base Class for SigBridgeR}
 \usage{
-SigBridgeRBase(sigbridger_version = "4.0.0")
+SigBridgeRBase(sigbridger_version = "4.0.1")
 }
 \arguments{
 \item{sigbridger_version}{Package Version of SigBridgeR}

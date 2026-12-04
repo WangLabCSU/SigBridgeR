@@ -21,7 +21,7 @@ knitr::opts_chunk$set(
 
 <!-- badges: start -->
 [![version4:beta](https://img.shields.io/badge/version4-beta-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
-[![Devel_version](https://img.shields.io/badge/devel%20version-4.0.0-orange.svg)](https://github.com/WangLabCSU/SigBridgeR)
+[![Devel_version](https://img.shields.io/badge/devel%20version-4.0.1-orange.svg)](https://github.com/WangLabCSU/SigBridgeR)
 [![version3:stable](https://img.shields.io/badge/version3-stable-green.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 [![version3_version](https://img.shields.io/badge/version3-3.8.5-blue.svg)](https://github.com/WangLabCSU/SigBridgeR/tree/version3)
 [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-8A2BE2)](https://deepwiki.com/WangLabCSU/SigBridgeR)

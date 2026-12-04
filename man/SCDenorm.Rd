@@ -16,7 +16,8 @@ SCDenorm(
   by = NULL,
   drop_failed = TRUE,
   verbose = getFuncOption("verbose"),
-  nthreads = getFuncOption("nthreads")
+  nthreads = getFuncOption("nthreads"),
+  seed = getFuncOption("seed")
 )
 }
 \arguments{
@@ -54,6 +55,8 @@ each group is denormalized separately.}
 
 \item{nthreads}{Number of worker threads for cell-wise extraction and
 denormalization. Defaults to \code{getFuncOption("nthreads")}.}
+
+\item{seed}{Defaults to `123L``}
 }
 \value{
 A \code{dgCMatrix} with the same orientation and dimnames as \code{x}

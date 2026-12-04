@@ -268,6 +268,7 @@ SEXP setup_parallel_executor(SEXP executor);
 RcppExport SEXP _SigBridgeR_setup_parallel_executor(SEXP executorSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< SEXP >::type executor(executorSEXP);
     rcpp_result_gen = Rcpp::wrap(setup_parallel_executor(executor));
     return rcpp_result_gen;
@@ -278,6 +279,7 @@ Rcpp::NumericMatrix first_two_cpp(SEXP x, bool by_col, int max_cells);
 RcppExport SEXP _SigBridgeR_first_two_cpp(SEXP xSEXP, SEXP by_colSEXP, SEXP max_cellsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< SEXP >::type x(xSEXP);
     Rcpp::traits::input_parameter< bool >::type by_col(by_colSEXP);
     Rcpp::traits::input_parameter< int >::type max_cells(max_cellsSEXP);
@@ -290,6 +292,7 @@ Rcpp::NumericVector select_base_cpp(SEXP x, bool by_col, Rcpp::NumericVector bas
 RcppExport SEXP _SigBridgeR_select_base_cpp(SEXP xSEXP, SEXP by_colSEXP, SEXP basesSEXP, SEXP contsSEXP, SEXP cutoffSEXP, SEXP regSEXP, SEXP f16SEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< SEXP >::type x(xSEXP);
     Rcpp::traits::input_parameter< bool >::type by_col(by_colSEXP);
     Rcpp::traits::input_parameter< Rcpp::NumericVector >::type bases(basesSEXP);
@@ -306,6 +309,7 @@ Rcpp::List unscale_cpp(SEXP x, bool by_col, double base, double cont, double cut
 RcppExport SEXP _SigBridgeR_unscale_cpp(SEXP xSEXP, SEXP by_colSEXP, SEXP baseSEXP, SEXP contSEXP, SEXP cutoffSEXP, SEXP regSEXP, SEXP f16SEXP, SEXP rintSEXP, SEXP dropSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< SEXP >::type x(xSEXP);
     Rcpp::traits::input_parameter< bool >::type by_col(by_colSEXP);
     Rcpp::traits::input_parameter< double >::type base(baseSEXP);
@@ -324,6 +328,7 @@ Rcpp::List denormalize_cpp(SEXP x, bool by_col, Rcpp::IntegerVector group_id, Rc
 RcppExport SEXP _SigBridgeR_denormalize_cpp(SEXP xSEXP, SEXP by_colSEXP, SEXP group_idSEXP, SEXP basesSEXP, SEXP contsSEXP, SEXP fit_autoSEXP, SEXP auto_fallbackSEXP, SEXP auto_fitSEXP, SEXP cutoffSEXP, SEXP regSEXP, SEXP f16SEXP, SEXP rintSEXP, SEXP dropSEXP, SEXP nthreadsSEXP, SEXP nnz_hintSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< SEXP >::type x(xSEXP);
     Rcpp::traits::input_parameter< bool >::type by_col(by_colSEXP);
     Rcpp::traits::input_parameter< Rcpp::IntegerVector >::type group_id(group_idSEXP);

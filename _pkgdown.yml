@@ -40,6 +40,7 @@ reference:
           - GetGeneLength
           - IsCountsMatrix
           - IsSkewedDynamic
+          - SCDenorm
 
     - title: Result Integration & Visualization
       desc: >

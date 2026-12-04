@@ -404,7 +404,7 @@ Rcpp::List unscale_selected(std::shared_ptr<const Mat> mat, bool by_col,
 
 } // namespace
 
-// [[Rcpp::export(rng=false)]]
+// [[Rcpp::export]]
 SEXP setup_parallel_executor(SEXP executor) {
   Rtatami::set_executor(executor);
   return R_NilValue;
@@ -413,7 +413,7 @@ SEXP setup_parallel_executor(SEXP executor) {
 //' Two smallest unique non-zero values of the first `max_cells` non-empty cells
 //' (for auto_detect).
 //' @keywords internal
-// [[Rcpp::export(rng=false)]]
+// [[Rcpp::export]]
 Rcpp::NumericMatrix first_two_cpp(SEXP x, bool by_col, int max_cells = 100) {
   Reader rd(x, by_col);
   return wrap_first_two(first_two_for_group(rd, {}, 0, max_cells));
@@ -422,7 +422,7 @@ Rcpp::NumericMatrix first_two_cpp(SEXP x, bool by_col, int max_cells = 100) {
 //' Select (base, cont) by voting over the first 100 non-empty cells.
 //' Returns c(base, cont) or NA when no candidate succeeds.
 //' @keywords internal
-// [[Rcpp::export(rng=false)]]
+// [[Rcpp::export]]
 Rcpp::NumericVector select_base_cpp(SEXP x, bool by_col,
                                     Rcpp::NumericVector bases,
                                     Rcpp::NumericVector conts, double cutoff,
@@ -439,7 +439,7 @@ Rcpp::NumericVector select_base_cpp(SEXP x, bool by_col,
 //' Denormalize every cell. Returns the CSC/CSR-style triplet of the cell-major
 //' result. This compatibility wrapper uses one group and one thread.
 //' @keywords internal
-// [[Rcpp::export(rng=false)]]
+// [[Rcpp::export]]
 Rcpp::List unscale_cpp(SEXP x, bool by_col, double base, double cont,
                        double cutoff, bool reg, bool f16, bool rint,
                        bool drop) {
@@ -452,7 +452,7 @@ Rcpp::List unscale_cpp(SEXP x, bool by_col, double base, double cont,
 //' called only for groups requiring optimization; all R callbacks finish before
 //' the parallel section starts.
 //' @keywords internal
-// [[Rcpp::export(rng=false)]]
+// [[Rcpp::export]]
 Rcpp::List denormalize_cpp(SEXP x, bool by_col, Rcpp::IntegerVector group_id,
                            Rcpp::NumericVector bases, Rcpp::NumericVector conts,
                            bool fit_auto, bool auto_fallback,

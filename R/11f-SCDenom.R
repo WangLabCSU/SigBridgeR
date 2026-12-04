@@ -27,6 +27,7 @@
 #' @param verbose Defaults to `getOption("verbose")` (TRUE).
 #' @param nthreads Number of worker threads for cell-wise extraction and
 #'   denormalization. Defaults to `getFuncOption("nthreads")`.
+#' @param seed Defaults to `123L``
 #'
 #' @return A `dgCMatrix` with the same orientation and dimnames as `x`
 #'   (minus dropped cells).
@@ -84,8 +85,10 @@ SCDenorm <- function(
   by = NULL,
   drop_failed = TRUE,
   verbose = getFuncOption("verbose"),
-  nthreads = getFuncOption("nthreads")
+  nthreads = getFuncOption("nthreads"),
+  seed = getFuncOption("seed")
 ) {
+  set.seed(seed)
   method <- rlang::arg_match(method, c("Top2", "Reg"))
   reg <- identical(method, "Reg")
 
