@@ -222,7 +222,7 @@ or warnings, and as few notes as possible.
 ValidateScreenFunc(Foo)
 #> 
 #> ── Screening Function Validation ───────────────────────────────────────────────
-#> Start at 2026/11/27 23:57:02
+#> Start at 2026/12/05 01:32:36
 #> ✔ All input arguments explicitly specified
 #> ✔ Verbose control supported
 #>  Syntax: parameter 'label_type' may not be used
@@ -234,7 +234,6 @@ ValidateScreenFunc(Foo)
 #> 
 #> ✔ No suspicious global variables
 #> ✔ Return value is a list with `scRNA_data` slot
-#> Duration: 0.24 sec elapsed
 #> 0 error ✔ | 0 warning ✔ | 0 note ✔
 ```
 
@@ -255,7 +254,7 @@ bad_fun <- function(x, save_path = "./analysis") {
 ValidateScreenFunc(bad_fun)
 #> 
 #> ── Screening Function Validation ───────────────────────────────────────────────
-#> Start at 2026/11/27 23:57:03
+#> Start at 2026/12/05 01:32:36
 #> ❯ Missing required arguments ... ERROR
 #>   More arguments should be added:
 #>   sc_data: A fully preprocessed Seurat object
@@ -297,7 +296,6 @@ ValidateScreenFunc(bad_fun)
 #>   • Current folder name: './analysis'
 #>   • Recommended: './analysis_res'
 #>   Result ('_res') folders stay apart from source code
-#> Duration: 0.124 sec elapsed
 #> 2 errors ✖ | 1 warning ✖ | 2 notes ✖
 ```
 
@@ -345,19 +343,19 @@ InterceptStrategy("ScreenStrategy")
 #> # A tibble: 13 × 6
 #>    sigbridger_version method_name method_version executor  phenotype_class name 
 #>    <chr>              <chr>       <chr>          <list>    <list>          <chr>
-#>  1 4.0.0              Foo         0.1.0          <chr [6]> <chr [3]>       Foo  
-#>  2 4.0.0              DEGASv2     1.0.0          <chr>     <chr [3]>       DEGA…
-#>  3 4.0.0              Scissor     2.1.0          <chr>     <chr [3]>       Scis…
-#>  4 4.0.0              scPP        0.0.5          <chr>     <chr [3]>       scPP 
-#>  5 4.0.0              TiRank      0.0.2          <chr [9]> <chr [3]>       TiRa…
-#>  6 4.0.0              SCIPAC      0.1.1          <chr>     <chr [3]>       SCIP…
-#>  7 4.0.0              LP_SGL      0.0.2          <chr>     <chr [3]>       LP_S…
-#>  8 4.0.0              PIPET       0.1.7          <chr>     <chr [3]>       PIPET
-#>  9 4.0.0              DEGAS       1.0.1          <chr>     <chr [3]>       DEGAS
-#> 10 4.0.0              scAB        1.0.5          <chr>     <chr [2]>       scAB 
-#> 11 4.0.0              SIDISH      0.0.2          <chr [7]> <chr [1]>       SIDI…
-#> 12 4.0.0              PhenoMapR   0.1.0          <chr>     <chr [3]>       Phen…
-#> 13 4.0.0              scPAS       0.2.2          <chr>     <chr [3]>       scPAS
+#>  1 4.0.1              Foo         0.1.0          <chr [6]> <chr [3]>       Foo  
+#>  2 4.0.1              DEGASv2     NA             <chr>     <chr [3]>       DEGA…
+#>  3 4.0.1              Scissor     NA             <chr>     <chr [3]>       Scis…
+#>  4 4.0.1              scPP        NA             <chr>     <chr [3]>       scPP 
+#>  5 4.0.1              TiRank      NA             <chr [9]> <chr [3]>       TiRa…
+#>  6 4.0.1              SCIPAC      NA             <chr>     <chr [3]>       SCIP…
+#>  7 4.0.1              LP_SGL      NA             <chr>     <chr [3]>       LP_S…
+#>  8 4.0.1              PIPET       NA             <chr>     <chr [3]>       PIPET
+#>  9 4.0.1              DEGAS       NA             <chr>     <chr [3]>       DEGAS
+#> 10 4.0.1              scAB        NA             <chr>     <chr [2]>       scAB 
+#> 11 4.0.1              SIDISH      NA             <chr [7]> <chr [1]>       SIDI…
+#> 12 4.0.1              PhenoMapR   NA             <chr>     <chr [3]>       Phen…
+#> 13 4.0.1              scPAS       NA             <chr>     <chr [3]>       scPAS
 ```
 
 ### Long-term support in SigBridgeR
@@ -498,25 +496,28 @@ above, there are several tips for developing a new algorithm:
     #> [1] stats     graphics  grDevices utils     datasets  methods   base     
     #> 
     #> other attached packages:
-    #> [1] SigBridgeR_4.0.0 zeallot_0.2.0   
+    #> [1] SigBridgeR_4.0.1 zeallot_0.2.0   
     #> 
     #> loaded via a namespace (and not attached):
-    #>  [1] Matrix_1.7-6          gtable_0.3.6          jsonlite_2.0.0       
-    #>  [4] dplyr_1.2.1           compiler_4.6.2        tidyselect_1.2.1     
-    #>  [7] Rcpp_1.1.2            jquerylib_0.1.4       png_0.1-9            
-    #> [10] systemfonts_1.3.4     scales_1.4.0          textshaping_1.1.0    
-    #> [13] yaml_2.3.12           fastmap_1.2.0         lattice_0.23-1       
-    #> [16] reticulate_1.47.0     ggplot2_4.0.4         R6_2.6.1             
-    #> [19] generics_0.1.4        SigBridgeRUtils_0.2.7 knitr_1.52           
-    #> [22] htmlwidgets_1.6.4     tibble_3.3.1          chk_0.11.0           
-    #> [25] desc_1.4.3            pillar_1.11.1         bslib_0.12.0         
-    #> [28] RColorBrewer_1.1-3    rlang_1.3.0           utf8_1.2.6           
-    #> [31] cachem_1.1.0          xfun_0.62             fs_2.1.0             
-    #> [34] sass_0.5.0            S7_1.0.0              otel_0.3.0           
-    #> [37] cli_3.6.6             pkgdown_2.2.1         magrittr_2.0.5       
-    #> [40] tictoc_1.2.1          digest_0.6.39         grid_4.6.2           
-    #> [43] lifecycle_1.0.5       vctrs_0.7.3           evaluate_1.0.5       
-    #> [46] glue_1.8.1            data.table_1.18.6.1   farver_2.1.2         
-    #> [49] codetools_0.2-20      ragg_1.5.2            rmarkdown_2.32       
-    #> [52] purrr_1.2.2           pkgconfig_2.0.3       tools_4.6.2          
-    #> [55] htmltools_0.5.9
+    #>  [1] utf8_1.2.6            sass_0.5.0            generics_0.1.4       
+    #>  [4] SparseArray_1.12.3    SigBridgeRUtils_0.2.7 lattice_0.23-1       
+    #>  [7] digest_0.6.39         magrittr_2.0.5        evaluate_1.0.5       
+    #> [10] grid_4.6.2            RColorBrewer_1.1-3    fastmap_1.2.0        
+    #> [13] jsonlite_2.0.0        Matrix_1.7-6          purrr_1.2.2          
+    #> [16] scales_1.4.0          codetools_0.2-20      textshaping_1.1.0    
+    #> [19] jquerylib_0.1.4       abind_1.4-8           cli_3.6.6            
+    #> [22] chk_0.11.0            rlang_1.3.0           XVector_0.52.0       
+    #> [25] cachem_1.1.0          DelayedArray_0.38.2   yaml_2.3.12          
+    #> [28] otel_0.3.0            S4Arrays_1.12.1       tools_4.6.2          
+    #> [31] beachmat_2.28.0       dplyr_1.2.1           ggplot2_4.0.5        
+    #> [34] BiocGenerics_0.58.1   reticulate_1.47.0     vctrs_0.7.3          
+    #> [37] R6_2.6.1              png_0.1-9             matrixStats_1.5.0    
+    #> [40] stats4_4.6.2          lifecycle_1.0.5       IRanges_2.46.0       
+    #> [43] S4Vectors_0.50.3      fs_2.1.0              ragg_1.5.2           
+    #> [46] pkgconfig_2.0.3       desc_1.4.3            pkgdown_2.2.1        
+    #> [49] bslib_0.12.0          pillar_1.11.1         gtable_0.3.6         
+    #> [52] data.table_1.18.6.1   glue_1.8.1            Rcpp_1.1.2           
+    #> [55] systemfonts_1.3.5     xfun_0.63             tibble_3.3.1         
+    #> [58] tidyselect_1.2.1      MatrixGenerics_1.24.0 knitr_1.52           
+    #> [61] farver_2.1.2          htmltools_0.5.9       rmarkdown_2.32       
+    #> [64] compiler_4.6.2        S7_1.0.0

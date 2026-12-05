@@ -117,12 +117,12 @@ res <- BenchGSEA(
 res[, c("screenMethod", "pathway", "pval", "padj", "ES", "NES", "size"), with = FALSE]
 #>    screenMethod   pathway        pval       padj         ES        NES  size
 #>          <char>    <char>       <num>      <num>      <num>      <num> <int>
-#> 1:      Scissor Pathway_A 0.019718885 0.05915665  1.0000000  1.5022903    10
-#> 2:      Scissor Pathway_B 0.058228043 0.08734206 -0.9600000 -1.4955555    10
-#> 3:      Scissor Pathway_C 0.932584270 0.93258427 -0.4000000 -0.6231481    10
-#> 4:        scPAS Pathway_A 0.022078202 0.03311730 -0.9871913 -1.6068224    10
-#> 5:        scPAS Pathway_B 0.007132802 0.02139841  1.0000000  1.6258967    10
-#> 6:        scPAS Pathway_C 0.280112045 0.28011204 -0.7755102 -1.2622753    10
+#> 1:      Scissor Pathway_A 0.040962856 0.10708184  1.0000000  1.5144739    10
+#> 2:      Scissor Pathway_B 0.071387892 0.10708184 -0.9416104 -1.4511619    10
+#> 3:      Scissor Pathway_C 0.977207977 0.97720798 -0.3200000 -0.4931677    10
+#> 4:        scPAS Pathway_A 0.008545659 0.01281849 -0.9825440 -1.6001525    10
+#> 5:        scPAS Pathway_B 0.003576650 0.01072995  1.0000000  1.6273629    10
+#> 6:        scPAS Pathway_C 0.260997067 0.26099707 -0.7755102 -1.2629812    10
 ```
 
 The expected pattern is visible in the result: `Scissor` shows a
@@ -151,10 +151,8 @@ first_hit$leadingEdge[[1L]]
 #>  [1] "Gene14" "Gene20" "Gene11" "Gene12" "Gene13" "Gene15" "Gene16" "Gene17"
 #>  [9] "Gene18" "Gene19"
 first_hit$leadingEdgeStats[[1L]]
-#>   Gene14   Gene20   Gene11   Gene12   Gene13   Gene15   Gene16   Gene17 
-#> 1.275118 1.275118 1.275118 1.275118 1.275118 1.275118 1.275118 1.275118 
-#>   Gene18   Gene19 
-#> 1.275118 1.275118
+#>  Gene14  Gene20  Gene11  Gene12  Gene13  Gene15  Gene16  Gene17  Gene18  Gene19 
+#> 2.18949 2.18949 2.18949 2.18949 2.18949 2.18949 2.18949 2.18949 2.18949 2.18949
 ```
 
 ## Input classes
@@ -267,8 +265,8 @@ aggregate(
   FUN = function(x) round(mean(x), 3)
 )
 #>   screenMethod  padj    NES
-#> 1      Scissor 0.360 -0.205
-#> 2        scPAS 0.112 -0.414
+#> 1      Scissor 0.397 -0.143
+#> 2        scPAS 0.095 -0.412
 ```
 
 ## Practical notes

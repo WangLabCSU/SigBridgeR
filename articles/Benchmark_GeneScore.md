@@ -19,9 +19,9 @@ Four scoring backends are available:
 
 | `method` | Backend | Notes |
 |----|----|----|
-| `"ssGSEA"` | [`GSVA::ssgseaParam()`](https://rdrr.io/pkg/GSVA/man/ssgseaParam-class.html) + [`GSVA::gsva()`](https://rdrr.io/pkg/GSVA/man/gsva.html) | Rank-based, returns gene sets by cells |
-| `"AUCell"` | [`AUCell::AUCell_buildRankings()`](https://rdrr.io/pkg/AUCell/man/AUCell_buildRankings.html) + [`AUCell::AUCell_calcAUC()`](https://rdrr.io/pkg/AUCell/man/AUCell_calcAUC.html) | AUC of the gene-set ranking |
-| `"UCell"` | [`UCell::ScoreSignatures_UCell()`](https://rdrr.io/pkg/UCell/man/ScoreSignatures_UCell.html) | Fast rank-based scores, transposed to the common layout |
+| `"ssGSEA"` | `GSVA::ssgseaParam()` + `GSVA::gsva()` | Rank-based, returns gene sets by cells |
+| `"AUCell"` | `AUCell::AUCell_buildRankings()` + `AUCell::AUCell_calcAUC()` | AUC of the gene-set ranking |
+| `"UCell"` | `UCell::ScoreSignatures_UCell()` | Fast rank-based scores, transposed to the common layout |
 | `"AddModuleScore"` | [`Seurat::AddModuleScore()`](https://satijalab.org/seurat/reference/AddModuleScore.html) | Control-gene corrected mean expression |
 
 All backends return the same orientation: gene sets in rows and cells in

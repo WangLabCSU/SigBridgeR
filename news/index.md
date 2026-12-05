@@ -1,5 +1,68 @@
 # Changelog
 
+## SigBridgeR 4.0.1
+
+### NEW FEATURES
+
+- Added
+  [`SCDenorm()`](https://wanglabcsu.github.io/sigbridger/reference/SCDenorm.md),
+  which recovers a raw count matrix from a log-normalized one by
+  reversing the log transform and the per-cell total-count scaling
+  (scDenorm, GigaScience 2026). The scaling factor of each cell is
+  inferred from its smallest distinct values; `method` selects the
+  `"Top2"` or `"Reg"` estimator, and `rint`, `float16` and `cutoff`
+  control integer recovery.
+- [`SCDenorm()`](https://wanglabcsu.github.io/sigbridger/reference/SCDenorm.md)
+  resolves the transformation itself: `base = NULL` votes over `e`,
+  no-log, `2` and `10` from up to 100 non-empty cells per group,
+  `base = "auto"` fits base and constant by optimization, `"none"` skips
+  the log step, and `cont` accepts a candidate vector
+  (`c(1, 0.1, 0.01, 0.001, 0)`).
+- [`SCDenorm()`](https://wanglabcsu.github.io/sigbridger/reference/SCDenorm.md)
+  accepts any `beachmat`-supported matrix (`dgCMatrix`, `DelayedMatrix`,
+  base matrix), both orientations via `gxc`, per-group denormalization
+  via `by` (e.g. `seu$orig.ident`), `drop_failed` for cells whose factor
+  cannot be found, and `nthreads`-parallel cell-wise extraction.
+- Added the internal C++ helpers backing
+  [`SCDenorm()`](https://wanglabcsu.github.io/sigbridger/reference/SCDenorm.md):
+  [`denormalize_cpp()`](https://wanglabcsu.github.io/sigbridger/reference/denormalize_cpp.md),
+  [`unscale_cpp()`](https://wanglabcsu.github.io/sigbridger/reference/unscale_cpp.md),
+  [`select_base_cpp()`](https://wanglabcsu.github.io/sigbridger/reference/select_base_cpp.md)
+  and
+  [`first_two_cpp()`](https://wanglabcsu.github.io/sigbridger/reference/first_two_cpp.md).
+  [`denormalize_cpp()`](https://wanglabcsu.github.io/sigbridger/reference/denormalize_cpp.md)
+  selects parameters per group and denormalizes in a single call, and
+  all R callbacks (including the `"auto"` optimizer) run before the
+  parallel section starts.
+- Added
+  [`resolve_param_case0()`](https://wanglabcsu.github.io/sigbridger/reference/resolve_param_case0.md),
+  a C++ variant of
+  [`resolve_param_case()`](https://wanglabcsu.github.io/sigbridger/reference/resolve_param_case.md)
+  for canonical parameters that are not lists (scalars, vectors,
+  functions). Matched values are assigned into the calling frame as is,
+  without type checks or merging, and unmatched `...` elements are
+  returned in their original order.
+
+### MINOR IMPROVEMENTS
+
+- [`BenchMemoryConfigSet()`](https://wanglabcsu.github.io/sigbridger/reference/BenchMemoryConfigSet.md)
+  and
+  [`BenchGeneScoreConfigSet()`](https://wanglabcsu.github.io/sigbridger/reference/BenchGeneScoreConfigSet.md)
+  now resolve `...` through
+  [`resolve_param_case0()`](https://wanglabcsu.github.io/sigbridger/reference/resolve_param_case0.md)
+  instead of `resolve_param_case(..., lower_inner = FALSE)`, since their
+  parameters are not lists.
+- `.onLoad()` registers the `beachmat` executor via
+  `setup_parallel_executor(beachmat::getExecutor())`, making R access
+  from `tatami` parallel sections thread-safe.
+
+### DOCUMENTATION
+
+- Fixed image paths in `Full_Tutorial` and `Spatial_Transcriptome`
+  (stray `vignettes/` prefix), fenced the `fraction_list` tree so it
+  renders as code, removed a stray quote in the `_pkgdown.yml` navbar
+  entry, and refreshed the workflow figure.
+
 ## SigBridgeR 4.0.0
 
 ### NEW FEATURES

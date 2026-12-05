@@ -11,7 +11,7 @@ to identify cell populations associated with clinical outcomes."><meta property=
 
     <a class="navbar-brand me-2" href="../index.html">SigBridgeR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,7 +32,7 @@ to identify cell populations associated with clinical outcomes."><meta property=
     <li><a class="dropdown-item" href="../articles/Benchmark_GeneScore.html"><span class="fa fa-chart-line"></span> Benchmark Methods - Gene Set Scoring</a></li>
     <li><a class="dropdown-item" href="../articles/Benchmark_Memory.html"><span class="fa fa-clock"></span> Benchmark Methods - Time and Memory</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="../articles/Extending_ScreenMethod.html"><span class="fa fa-code-branch"></span> Extending SigBridgeR with Custom Algorithm"</a></li>
+    <li><a class="dropdown-item" href="../articles/Extending_ScreenMethod.html"><span class="fa fa-code-branch"></span> Extending SigBridgeR with Custom Algorithm</a></li>
     <li><a class="dropdown-item" href="../articles/Extending_Seurat.html"><span class="fa fa-code-branch"></span> Extend Seurat Preprocessing Pipeline (Deprecated)</a></li>
     <li><a class="dropdown-item" href="../articles/Extending_Annotation.html"><span class="fa fa-code-branch"></span> Extend Annotate Pipeline</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -178,8 +178,8 @@ Default: <code>0.05</code>.</p></dd>
     <p>A named list containing:</p><ul><li><p><strong><code>scRNA_data</code></strong>: Modified Seurat object with SCIPAC screening results
 added as metadata columns. Includes association statistics, p-values,
 and confidence intervals for each cell cluster.</p></li>
-<li><p><strong><code>pca_res</code></strong>: PCA rotation results from <code><a href="https://rdrr.io/pkg/SCIPAC/man/sc.bulk.pca.html" class="external-link">SCIPAC::sc.bulk.pca()</a></code></p></li>
-<li><p><strong><code>cluster_res</code></strong>: Clustering results from <code><a href="https://rdrr.io/pkg/SCIPAC/man/seurat.ct.html" class="external-link">SCIPAC::seurat.ct()</a></code></p></li>
+<li><p><strong><code>pca_res</code></strong>: PCA rotation results from <code>SCIPAC::sc.bulk.pca()</code></p></li>
+<li><p><strong><code>cluster_res</code></strong>: Clustering results from <code>SCIPAC::seurat.ct()</code></p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="workflow">Workflow<a class="anchor" aria-label="anchor" href="#workflow"></a></h2>

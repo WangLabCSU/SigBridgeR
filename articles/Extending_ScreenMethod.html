@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">SigBridgeR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,7 +48,7 @@
     <li><a class="dropdown-item" href="../articles/Benchmark_GeneScore.html"><span class="fa fa-chart-line"></span> Benchmark Methods - Gene Set Scoring</a></li>
     <li><a class="dropdown-item" href="../articles/Benchmark_Memory.html"><span class="fa fa-clock"></span> Benchmark Methods - Time and Memory</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="../articles/Extending_ScreenMethod.html"><span class="fa fa-code-branch"></span> Extending SigBridgeR with Custom Algorithm"</a></li>
+    <li><a class="dropdown-item" href="../articles/Extending_ScreenMethod.html"><span class="fa fa-code-branch"></span> Extending SigBridgeR with Custom Algorithm</a></li>
     <li><a class="dropdown-item" href="../articles/Extending_Seurat.html"><span class="fa fa-code-branch"></span> Extend Seurat Preprocessing Pipeline (Deprecated)</a></li>
     <li><a class="dropdown-item" href="../articles/Extending_Annotation.html"><span class="fa fa-code-branch"></span> Extend Annotate Pipeline</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -300,7 +300,7 @@ possible.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/ValidateScreenFunc.html">ValidateScreenFunc</a></span><span class="op">(</span><span class="va">Foo</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="color: #00BBBB; font-weight: bold;">Screening Function Validation</span> <span style="color: #00BBBB;">───────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; Start at 2026/11/27 23:57:02</span></span>
+<span><span class="co">#&gt; Start at 2026/12/05 01:32:36</span></span>
 <span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> <span style="color: #555555;">All input arguments explicitly specified</span></span></span>
 <span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> <span style="color: #555555;">Verbose control supported</span></span></span>
 <span><span class="co">#&gt;  Syntax: parameter 'label_type' may not be used</span></span>
@@ -312,7 +312,6 @@ possible.</p>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> <span style="color: #555555;">No suspicious global variables</span></span></span>
 <span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> <span style="color: #555555;">Return value is a list with `scRNA_data` slot</span></span></span>
-<span><span class="co">#&gt; Duration: 0.24 sec elapsed</span></span>
 <span><span class="co">#&gt; <span style="color: #00BB00;">0 error ✔</span> | <span style="color: #00BB00;">0 warning ✔</span> | <span style="color: #00BB00;">0 note ✔</span></span></span></code></pre></div>
 <p>As you can see, some variables in the template function are not used
 and are therefore detected.</p>
@@ -328,7 +327,7 @@ and are therefore detected.</p>
 <span><span class="fu"><a href="../reference/ValidateScreenFunc.html">ValidateScreenFunc</a></span><span class="op">(</span><span class="va">bad_fun</span><span class="op">)</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="color: #00BBBB; font-weight: bold;">Screening Function Validation</span> <span style="color: #00BBBB;">───────────────────────────────────────────────</span></span></span>
-<span><span class="co">#&gt; Start at 2026/11/27 23:57:03</span></span>
+<span><span class="co">#&gt; Start at 2026/12/05 01:32:36</span></span>
 <span><span class="co">#&gt; <span style="color: #BB0000;">❯ Missing required arguments ... ERROR</span></span></span>
 <span><span class="co">#&gt;   More arguments should be added:</span></span>
 <span><span class="co">#&gt;   <span style="color: #BB0000;">sc_data</span>: A fully preprocessed Seurat object</span></span>
@@ -370,7 +369,6 @@ and are therefore detected.</p>
 <span><span class="co">#&gt;   • Current folder name: './analysis'</span></span>
 <span><span class="co">#&gt;   • Recommended: './analysis_res'</span></span>
 <span><span class="co">#&gt;   Result ('_res') folders stay apart from source code</span></span>
-<span><span class="co">#&gt; Duration: 0.124 sec elapsed</span></span>
 <span><span class="co">#&gt; <span style="color: #BB0000;">2 errors ✖</span> | <span style="color: #BB0000;">1 warning ✖</span> | <span style="color: #0000BB;">2 notes ✖</span></span></span></code></pre></div>
 </div>
 </div>
@@ -412,19 +410,19 @@ the registered entity.</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 13 × 6</span></span></span>
 <span><span class="co">#&gt;    sigbridger_version method_name method_version executor  phenotype_class name </span></span>
 <span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;list&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 4.0.0              Foo         0.1.0          <span style="color: #949494;">&lt;chr [6]&gt;</span> <span style="color: #949494;">&lt;chr [3]&gt;</span>       Foo  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> 4.0.0              DEGASv2     1.0.0          <span style="color: #949494;">&lt;chr&gt;</span>     <span style="color: #949494;">&lt;chr [3]&gt;</span>       DEGA…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> 4.0.0              Scissor     2.1.0          <span style="color: #949494;">&lt;chr&gt;</span>     <span style="color: #949494;">&lt;chr [3]&gt;</span>       Scis…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> 4.0.0              scPP        0.0.5          <span style="color: #949494;">&lt;chr&gt;</span>     <span style="color: #949494;">&lt;chr [3]&gt;</span>       scPP </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> 4.0.0              TiRank      0.0.2          <span style="color: #949494;">&lt;chr [9]&gt;</span> <span style="color: #949494;">&lt;chr [3]&gt;</span>       TiRa…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> 4.0.0              SCIPAC      0.1.1          <span style="color: #949494;">&lt;chr&gt;</span>     <span style="color: #949494;">&lt;chr [3]&gt;</span>       SCIP…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> 4.0.0              LP_SGL      0.0.2          <span style="color: #949494;">&lt;chr&gt;</span>     <span style="color: #949494;">&lt;chr [3]&gt;</span>       LP_S…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> 4.0.0              PIPET       0.1.7          <span style="color: #949494;">&lt;chr&gt;</span>     <span style="color: #949494;">&lt;chr [3]&gt;</span>       PIPET</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> 4.0.0              DEGAS       1.0.1          <span style="color: #949494;">&lt;chr&gt;</span>     <span style="color: #949494;">&lt;chr [3]&gt;</span>       DEGAS</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> 4.0.0              scAB        1.0.5          <span style="color: #949494;">&lt;chr&gt;</span>     <span style="color: #949494;">&lt;chr [2]&gt;</span>       scAB </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> 4.0.0              SIDISH      0.0.2          <span style="color: #949494;">&lt;chr [7]&gt;</span> <span style="color: #949494;">&lt;chr [1]&gt;</span>       SIDI…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> 4.0.0              PhenoMapR   0.1.0          <span style="color: #949494;">&lt;chr&gt;</span>     <span style="color: #949494;">&lt;chr [3]&gt;</span>       Phen…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> 4.0.0              scPAS       0.2.2          <span style="color: #949494;">&lt;chr&gt;</span>     <span style="color: #949494;">&lt;chr [3]&gt;</span>       scPAS</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> 4.0.1              Foo         0.1.0          <span style="color: #949494;">&lt;chr [6]&gt;</span> <span style="color: #949494;">&lt;chr [3]&gt;</span>       Foo  </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> 4.0.1              DEGASv2     <span style="color: #BB0000;">NA</span>             <span style="color: #949494;">&lt;chr&gt;</span>     <span style="color: #949494;">&lt;chr [3]&gt;</span>       DEGA…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> 4.0.1              Scissor     <span style="color: #BB0000;">NA</span>             <span style="color: #949494;">&lt;chr&gt;</span>     <span style="color: #949494;">&lt;chr [3]&gt;</span>       Scis…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> 4.0.1              scPP        <span style="color: #BB0000;">NA</span>             <span style="color: #949494;">&lt;chr&gt;</span>     <span style="color: #949494;">&lt;chr [3]&gt;</span>       scPP </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> 4.0.1              TiRank      <span style="color: #BB0000;">NA</span>             <span style="color: #949494;">&lt;chr [9]&gt;</span> <span style="color: #949494;">&lt;chr [3]&gt;</span>       TiRa…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> 4.0.1              SCIPAC      <span style="color: #BB0000;">NA</span>             <span style="color: #949494;">&lt;chr&gt;</span>     <span style="color: #949494;">&lt;chr [3]&gt;</span>       SCIP…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> 4.0.1              LP_SGL      <span style="color: #BB0000;">NA</span>             <span style="color: #949494;">&lt;chr&gt;</span>     <span style="color: #949494;">&lt;chr [3]&gt;</span>       LP_S…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> 4.0.1              PIPET       <span style="color: #BB0000;">NA</span>             <span style="color: #949494;">&lt;chr&gt;</span>     <span style="color: #949494;">&lt;chr [3]&gt;</span>       PIPET</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> 4.0.1              DEGAS       <span style="color: #BB0000;">NA</span>             <span style="color: #949494;">&lt;chr&gt;</span>     <span style="color: #949494;">&lt;chr [3]&gt;</span>       DEGAS</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> 4.0.1              scAB        <span style="color: #BB0000;">NA</span>             <span style="color: #949494;">&lt;chr&gt;</span>     <span style="color: #949494;">&lt;chr [2]&gt;</span>       scAB </span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> 4.0.1              SIDISH      <span style="color: #BB0000;">NA</span>             <span style="color: #949494;">&lt;chr [7]&gt;</span> <span style="color: #949494;">&lt;chr [1]&gt;</span>       SIDI…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> 4.0.1              PhenoMapR   <span style="color: #BB0000;">NA</span>             <span style="color: #949494;">&lt;chr&gt;</span>     <span style="color: #949494;">&lt;chr [3]&gt;</span>       Phen…</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">13</span> 4.0.1              scPAS       <span style="color: #BB0000;">NA</span>             <span style="color: #949494;">&lt;chr&gt;</span>     <span style="color: #949494;">&lt;chr [3]&gt;</span>       scPAS</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="long-term-support-in-sigbridger">Long-term support in SigBridgeR<a class="anchor" aria-label="anchor" href="#long-term-support-in-sigbridger"></a>
@@ -578,28 +576,31 @@ it.</p></li>
 <span><span class="co">#&gt; [1] stats     graphics  grDevices utils     datasets  methods   base     </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; other attached packages:</span></span>
-<span><span class="co">#&gt; [1] SigBridgeR_4.0.0 zeallot_0.2.0   </span></span>
+<span><span class="co">#&gt; [1] SigBridgeR_4.0.1 zeallot_0.2.0   </span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; loaded via a namespace (and not attached):</span></span>
-<span><span class="co">#&gt;  [1] Matrix_1.7-6          gtable_0.3.6          jsonlite_2.0.0       </span></span>
-<span><span class="co">#&gt;  [4] dplyr_1.2.1           compiler_4.6.2        tidyselect_1.2.1     </span></span>
-<span><span class="co">#&gt;  [7] Rcpp_1.1.2            jquerylib_0.1.4       png_0.1-9            </span></span>
-<span><span class="co">#&gt; [10] systemfonts_1.3.4     scales_1.4.0          textshaping_1.1.0    </span></span>
-<span><span class="co">#&gt; [13] yaml_2.3.12           fastmap_1.2.0         lattice_0.23-1       </span></span>
-<span><span class="co">#&gt; [16] reticulate_1.47.0     ggplot2_4.0.4         R6_2.6.1             </span></span>
-<span><span class="co">#&gt; [19] generics_0.1.4        SigBridgeRUtils_0.2.7 knitr_1.52           </span></span>
-<span><span class="co">#&gt; [22] htmlwidgets_1.6.4     tibble_3.3.1          chk_0.11.0           </span></span>
-<span><span class="co">#&gt; [25] desc_1.4.3            pillar_1.11.1         bslib_0.12.0         </span></span>
-<span><span class="co">#&gt; [28] RColorBrewer_1.1-3    rlang_1.3.0           utf8_1.2.6           </span></span>
-<span><span class="co">#&gt; [31] cachem_1.1.0          xfun_0.62             fs_2.1.0             </span></span>
-<span><span class="co">#&gt; [34] sass_0.5.0            S7_1.0.0              otel_0.3.0           </span></span>
-<span><span class="co">#&gt; [37] cli_3.6.6             pkgdown_2.2.1         magrittr_2.0.5       </span></span>
-<span><span class="co">#&gt; [40] tictoc_1.2.1          digest_0.6.39         grid_4.6.2           </span></span>
-<span><span class="co">#&gt; [43] lifecycle_1.0.5       vctrs_0.7.3           evaluate_1.0.5       </span></span>
-<span><span class="co">#&gt; [46] glue_1.8.1            data.table_1.18.6.1   farver_2.1.2         </span></span>
-<span><span class="co">#&gt; [49] codetools_0.2-20      ragg_1.5.2            rmarkdown_2.32       </span></span>
-<span><span class="co">#&gt; [52] purrr_1.2.2           pkgconfig_2.0.3       tools_4.6.2          </span></span>
-<span><span class="co">#&gt; [55] htmltools_0.5.9</span></span></code></pre>
+<span><span class="co">#&gt;  [1] utf8_1.2.6            sass_0.5.0            generics_0.1.4       </span></span>
+<span><span class="co">#&gt;  [4] SparseArray_1.12.3    SigBridgeRUtils_0.2.7 lattice_0.23-1       </span></span>
+<span><span class="co">#&gt;  [7] digest_0.6.39         magrittr_2.0.5        evaluate_1.0.5       </span></span>
+<span><span class="co">#&gt; [10] grid_4.6.2            RColorBrewer_1.1-3    fastmap_1.2.0        </span></span>
+<span><span class="co">#&gt; [13] jsonlite_2.0.0        Matrix_1.7-6          purrr_1.2.2          </span></span>
+<span><span class="co">#&gt; [16] scales_1.4.0          codetools_0.2-20      textshaping_1.1.0    </span></span>
+<span><span class="co">#&gt; [19] jquerylib_0.1.4       abind_1.4-8           cli_3.6.6            </span></span>
+<span><span class="co">#&gt; [22] chk_0.11.0            rlang_1.3.0           XVector_0.52.0       </span></span>
+<span><span class="co">#&gt; [25] cachem_1.1.0          DelayedArray_0.38.2   yaml_2.3.12          </span></span>
+<span><span class="co">#&gt; [28] otel_0.3.0            S4Arrays_1.12.1       tools_4.6.2          </span></span>
+<span><span class="co">#&gt; [31] beachmat_2.28.0       dplyr_1.2.1           ggplot2_4.0.5        </span></span>
+<span><span class="co">#&gt; [34] BiocGenerics_0.58.1   reticulate_1.47.0     vctrs_0.7.3          </span></span>
+<span><span class="co">#&gt; [37] R6_2.6.1              png_0.1-9             matrixStats_1.5.0    </span></span>
+<span><span class="co">#&gt; [40] stats4_4.6.2          lifecycle_1.0.5       IRanges_2.46.0       </span></span>
+<span><span class="co">#&gt; [43] S4Vectors_0.50.3      fs_2.1.0              ragg_1.5.2           </span></span>
+<span><span class="co">#&gt; [46] pkgconfig_2.0.3       desc_1.4.3            pkgdown_2.2.1        </span></span>
+<span><span class="co">#&gt; [49] bslib_0.12.0          pillar_1.11.1         gtable_0.3.6         </span></span>
+<span><span class="co">#&gt; [52] data.table_1.18.6.1   glue_1.8.1            Rcpp_1.1.2           </span></span>
+<span><span class="co">#&gt; [55] systemfonts_1.3.5     xfun_0.63             tibble_3.3.1         </span></span>
+<span><span class="co">#&gt; [58] tidyselect_1.2.1      MatrixGenerics_1.24.0 knitr_1.52           </span></span>
+<span><span class="co">#&gt; [61] farver_2.1.2          htmltools_0.5.9       rmarkdown_2.32       </span></span>
+<span><span class="co">#&gt; [64] compiler_4.6.2        S7_1.0.0</span></span></code></pre>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

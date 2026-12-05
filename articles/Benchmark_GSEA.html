@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">SigBridgeR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,7 +48,7 @@
     <li><a class="dropdown-item" href="../articles/Benchmark_GeneScore.html"><span class="fa fa-chart-line"></span> Benchmark Methods - Gene Set Scoring</a></li>
     <li><a class="dropdown-item" href="../articles/Benchmark_Memory.html"><span class="fa fa-clock"></span> Benchmark Methods - Time and Memory</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="../articles/Extending_ScreenMethod.html"><span class="fa fa-code-branch"></span> Extending SigBridgeR with Custom Algorithm"</a></li>
+    <li><a class="dropdown-item" href="../articles/Extending_ScreenMethod.html"><span class="fa fa-code-branch"></span> Extending SigBridgeR with Custom Algorithm</a></li>
     <li><a class="dropdown-item" href="../articles/Extending_Seurat.html"><span class="fa fa-code-branch"></span> Extend Seurat Preprocessing Pipeline (Deprecated)</a></li>
     <li><a class="dropdown-item" href="../articles/Extending_Annotation.html"><span class="fa fa-code-branch"></span> Extend Annotate Pipeline</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -190,12 +190,12 @@ arguments named like <code>fgsea()</code> formals go to
 <code class="sourceCode R"><span><span class="va">res</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"screenMethod"</span>, <span class="st">"pathway"</span>, <span class="st">"pval"</span>, <span class="st">"padj"</span>, <span class="st">"ES"</span>, <span class="st">"NES"</span>, <span class="st">"size"</span><span class="op">)</span>, with <span class="op">=</span> <span class="cn">FALSE</span><span class="op">]</span></span>
 <span><span class="co">#&gt;    screenMethod   pathway        pval       padj         ES        NES  size</span></span>
 <span><span class="co">#&gt;          &lt;char&gt;    &lt;char&gt;       &lt;num&gt;      &lt;num&gt;      &lt;num&gt;      &lt;num&gt; &lt;int&gt;</span></span>
-<span><span class="co">#&gt; 1:      Scissor Pathway_A 0.019718885 0.05915665  1.0000000  1.5022903    10</span></span>
-<span><span class="co">#&gt; 2:      Scissor Pathway_B 0.058228043 0.08734206 -0.9600000 -1.4955555    10</span></span>
-<span><span class="co">#&gt; 3:      Scissor Pathway_C 0.932584270 0.93258427 -0.4000000 -0.6231481    10</span></span>
-<span><span class="co">#&gt; 4:        scPAS Pathway_A 0.022078202 0.03311730 -0.9871913 -1.6068224    10</span></span>
-<span><span class="co">#&gt; 5:        scPAS Pathway_B 0.007132802 0.02139841  1.0000000  1.6258967    10</span></span>
-<span><span class="co">#&gt; 6:        scPAS Pathway_C 0.280112045 0.28011204 -0.7755102 -1.2622753    10</span></span></code></pre></div>
+<span><span class="co">#&gt; 1:      Scissor Pathway_A 0.040962856 0.10708184  1.0000000  1.5144739    10</span></span>
+<span><span class="co">#&gt; 2:      Scissor Pathway_B 0.071387892 0.10708184 -0.9416104 -1.4511619    10</span></span>
+<span><span class="co">#&gt; 3:      Scissor Pathway_C 0.977207977 0.97720798 -0.3200000 -0.4931677    10</span></span>
+<span><span class="co">#&gt; 4:        scPAS Pathway_A 0.008545659 0.01281849 -0.9825440 -1.6001525    10</span></span>
+<span><span class="co">#&gt; 5:        scPAS Pathway_B 0.003576650 0.01072995  1.0000000  1.6273629    10</span></span>
+<span><span class="co">#&gt; 6:        scPAS Pathway_C 0.260997067 0.26099707 -0.7755102 -1.2629812    10</span></span></code></pre></div>
 <p>The expected pattern is visible in the result: <code>Scissor</code>
 shows a positive <code>NES</code> for <code>Pathway_A</code> and
 <code>scPAS</code> for <code>Pathway_B</code>, while
@@ -221,10 +221,8 @@ rather than only looking at its p-value:</p>
 <span><span class="co">#&gt;  [1] "Gene14" "Gene20" "Gene11" "Gene12" "Gene13" "Gene15" "Gene16" "Gene17"</span></span>
 <span><span class="co">#&gt;  [9] "Gene18" "Gene19"</span></span>
 <span><span class="va">first_hit</span><span class="op">$</span><span class="va">leadingEdgeStats</span><span class="op">[[</span><span class="fl">1L</span><span class="op">]</span><span class="op">]</span></span>
-<span><span class="co">#&gt;   Gene14   Gene20   Gene11   Gene12   Gene13   Gene15   Gene16   Gene17 </span></span>
-<span><span class="co">#&gt; 1.275118 1.275118 1.275118 1.275118 1.275118 1.275118 1.275118 1.275118 </span></span>
-<span><span class="co">#&gt;   Gene18   Gene19 </span></span>
-<span><span class="co">#&gt; 1.275118 1.275118</span></span></code></pre></div>
+<span><span class="co">#&gt;  Gene14  Gene20  Gene11  Gene12  Gene13  Gene15  Gene16  Gene17  Gene18  Gene19 </span></span>
+<span><span class="co">#&gt; 2.18949 2.18949 2.18949 2.18949 2.18949 2.18949 2.18949 2.18949 2.18949 2.18949</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="input-classes">Input classes<a class="anchor" aria-label="anchor" href="#input-classes"></a>
@@ -362,8 +360,8 @@ useful columns are:</p>
 <span>  FUN <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/mean.html" class="external-link">mean</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt;   screenMethod  padj    NES</span></span>
-<span><span class="co">#&gt; 1      Scissor 0.360 -0.205</span></span>
-<span><span class="co">#&gt; 2        scPAS 0.112 -0.414</span></span></code></pre></div>
+<span><span class="co">#&gt; 1      Scissor 0.397 -0.143</span></span>
+<span><span class="co">#&gt; 2        scPAS 0.095 -0.412</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="practical-notes">Practical notes<a class="anchor" aria-label="anchor" href="#practical-notes"></a>

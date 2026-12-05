@@ -7,7 +7,7 @@ dispatch and ensures consistent behavior across all subclasses.
 ## Usage
 
 ``` r
-SigBridgeRBase(sigbridger_version = "4.0.0")
+SigBridgeRBase(sigbridger_version = "4.0.1")
 ```
 
 ## Arguments

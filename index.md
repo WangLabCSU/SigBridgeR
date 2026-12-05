@@ -28,9 +28,14 @@ data, performing as a bridge to existing tools.
 
 ## 🔧 Installatation
 
-We recommend installing the stable branch `version3` from GitHub .
+1.  Install the development version 4 from GitHub (Recommended):
 
-1.  Install stable version 3.x (branch `version3`):
+``` r
+
+pak::pak("WangLabCSU/SigBridgeR")
+```
+
+2.  Install stable version 3.x (branch `version3`):
 
 ``` r
 
@@ -48,18 +53,11 @@ if (!requireNamespace("pak")) {
 pak::pak("WangLabCSU/SigBridgeR@version3")
 ```
 
-2.  Install from r-universe:
+3.  Install from r-universe:
 
 ``` r
 
 install.packages("SigBridgeR", repos = "https://wanglabcsu.r-universe.dev")
-```
-
-3.  Install the development version 4 (beta) from GitHub:
-
-``` r
-
-pak::pak("WangLabCSU/SigBridgeR")
 ```
 
 **unnecessary but recommended**:
@@ -392,19 +390,6 @@ print(citation("SigBridgeR"), bibtex = TRUE)
 #>     pages = {23},
 #>     doi = {10.1186/s13073-026-01604-2},
 #>     url = {https://doi.org/10.1186/s13073-026-01604-2},
-#>   }
-#> 
-#>   Benard et al. PhenoMapR: scalable mapping of sample phenotypes to single-cell, spatial, and bulk transcriptomics data. bioRxiv (2026) [PhenoMapR]
-#> 
-#> A BibTeX entry for LaTeX users is
-#> 
-#>   @Article{,
-#>     author = {Brooks A. Benard and Chinmay K. Lalgudi and Armon Azizi and Andrew J. Gentles},
-#>     title = {PhenoMapR: scalable mapping of sample phenotypes to single-cell, spatial, and bulk transcriptomics data},
-#>     journal = {bioRxiv},
-#>     year = {2026},
-#>     doi = {10.64898/2026.09.08.749933},
-#>     url = {https://doi.org/10.64898/2026.09.08.749933},
 #>   }
 ```
 

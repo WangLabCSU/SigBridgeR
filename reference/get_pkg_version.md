@@ -1,10 +1,9 @@
 # Get SigBridgeR Package Version
 
 Returns the installed version of the SigBridgeR package. When the
-package is loaded via
-[`devtools::load_all()`](https://devtools.r-lib.org/reference/load_all.html)
-(i.e., in development mode), falls back to reading the `Version` field
-from the `DESCRIPTION` file in the working directory.
+package is loaded via `devtools::load_all()` (i.e., in development
+mode), falls back to reading the `Version` field from the `DESCRIPTION`
+file in the working directory.
 
 ## Usage
 

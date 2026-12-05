@@ -25,7 +25,7 @@ indicating successful loading:
 library(SigBridgeR)
 ```
 
-    ## ✔ SigBridgeR v4.0.0 loaded [393 ms]
+    ## ✔ SigBridgeR v4.0.1 loaded [3 s]
 
 #### 1.1 Single-cell RNA-seq Data
 
@@ -1710,7 +1710,7 @@ table(phenomapr_result$scRNA_data$PhenoMapR, useNA = "ifany")
   of `meta.data`. The parameters used are recorded in
   `scRNA_data@misc$PhenoMapR`.
 - `phenomap_scores`: Per-cell scores returned by
-  [`PhenoMapR::PhenoMap()`](https://brooksbenard.github.io/PhenoMapR/reference/PhenoMap.html).
+  `PhenoMapR::PhenoMap()`.
 - `reference`: The gene-level reference z-scores derived from the bulk
   data.
 
@@ -2541,7 +2541,7 @@ venn <- ggVennDiagram::ggVennDiagram(
 venn
 ```
 
-[![venn](articles/example_figures/venn.png)](https://wanglabcsu.github.io/sigbridger/articles/vignettes/example_figures/venn.png)
+[![venn](example_figures/venn.png)](https://wanglabcsu.github.io/sigbridger/articles/example_figures/venn.png)
 
 When there are too many sets, the visualization effect of the Venn
 diagram is not very good. We can use a set plot instead. Only positive
@@ -2568,14 +2568,14 @@ head(upset$stats)
 # 6 LP_SGL          <chr [1]>      233
 
 # ggplot2::ggsave(
-#   "vignettes/vignettes/example_figures/upset.png",
+#   "example_figures/upset.png",
 #   plot = upset$plot,
 #   width = 10,
 #   height = 10
 # )
 ```
 
-[![upset](articles/example_figures/upset.png)](https://wanglabcsu.github.io/sigbridger/articles/vignettes/example_figures/upset.png)
+[![upset](example_figures/upset.png)](https://wanglabcsu.github.io/sigbridger/articles/example_figures/upset.png)
 
 A bar chart showing proportions can also be used to examine the
 screening results. Since the example data does not have sample metadata,
@@ -2606,14 +2606,14 @@ fraction_list <- ScreenFractionPlot(
 # Creating plots for 6 screen types...
 
 # ggplot2::ggsave(
-#   "vignettes/vignettes/example_figures/fraction.png",
+#   "example_figures/fraction.png",
 #   plot = fraction_list$combined_plot,
 #   width = 10,
 #   height = 10
 # )
 ```
 
-[![fraction](articles/example_figures/fraction.png)](https://wanglabcsu.github.io/sigbridger/articles/vignettes/example_figures/fraction.png)
+[![fraction](example_figures/fraction.png)](https://wanglabcsu.github.io/sigbridger/articles/example_figures/fraction.png)
 
 As you see, the `label_type`s set in function `Screen` are shown in the
 legend of each plot.
@@ -2622,22 +2622,22 @@ The `fraction_list` contains the statistical data and charts for each
 screening algorithm. The title of each plot will be appended with the
 method name as an identifier.
 
-fraction_list  
-\|– stats  
-\| \|– scissor  
-\| \|– scAB  
-\| \|– scPAS  
-\| \|– scPP  
-\| \|– DEGAS  
-\| -- LP_SGL  
-\|– plots  
-\| \|– scissor  
-\| \|– scAB  
-\| \|– scPAS  
-\| \|– scPP  
-\| \|– DEGAS  
-\| -- LP_SGL  
--- combined_plot \# show 6 plots in one plot
+    fraction_list\
+        |-- stats\
+        |       |-- scissor\
+        |       |-- scAB\
+        |       |-- scPAS\
+        |       |-- scPP   \
+        |       |-- DEGAS\
+        |       \-- LP_SGL\
+        |-- plots\
+        |       |-- scissor\
+        |       |-- scAB\
+        |       |-- scPAS\
+        |       |-- scPP\
+        |       |-- DEGAS\
+        |       \-- LP_SGL\
+        \-- combined_plot # show 6 plots in one plot
 
 UMAP is the most commonly used type of plot in academic literature.
 
@@ -2701,14 +2701,14 @@ umaps <- sample_umap +
 umaps
 
 # ggplot2::ggsave(
-#      "vignettes/vignettes/example_figures/umaps.png",
+#      "example_figures/umaps.png",
 #      plot = umaps,
 #      width = 10,
 #      height = 10
 # )
 ```
 
-[![umaps](articles/example_figures/umaps.png)](https://wanglabcsu.github.io/sigbridger/articles/vignettes/example_figures/umaps.png)
+[![umaps](example_figures/umaps.png)](https://wanglabcsu.github.io/sigbridger/articles/example_figures/umaps.png)
 
 All the analysis has been completed, and we can save the data for future
 use.
@@ -2897,44 +2897,44 @@ Session information:
     ## [1] stats     graphics  grDevices utils     datasets  methods   base     
     ## 
     ## other attached packages:
-    ## [1] SigBridgeR_4.0.0
+    ## [1] SigBridgeR_4.0.1
     ## 
     ## loaded via a namespace (and not attached):
-    ##   [1] pbapply_1.7-5         gridExtra_2.3.1       rlang_1.3.0          
-    ##   [4] magrittr_2.0.5        RcppAnnoy_0.0.23      otel_0.3.0           
-    ##   [7] matrixStats_1.5.0     ggridges_0.5.7        compiler_4.6.2       
-    ##  [10] png_0.1-9             systemfonts_1.3.4     vctrs_0.7.3          
-    ##  [13] reshape2_1.4.5        stringr_1.6.0         pkgconfig_2.0.3      
-    ##  [16] fastmap_1.2.0         XVector_0.52.0        rmarkdown_2.32       
-    ##  [19] ragg_1.5.2            purrr_1.2.2           xfun_0.62            
-    ##  [22] cachem_1.1.0          beachmat_2.28.0       jsonlite_2.0.0       
-    ##  [25] DelayedArray_0.38.2   chk_0.11.0            irlba_2.4.1          
-    ##  [28] parallel_4.6.2        cluster_2.1.8.3       R6_2.6.1             
-    ##  [31] ica_1.0-3             bslib_0.12.0          stringi_1.8.9        
-    ##  [34] RColorBrewer_1.1-3    reticulate_1.47.0     parallelly_1.50.0    
-    ##  [37] jquerylib_0.1.4       scattermore_1.2       Rcpp_1.1.2           
-    ##  [40] knitr_1.52            future.apply_1.21.0   IRanges_2.46.0       
-    ##  [43] sctransform_0.4.3     Matrix_1.7-6          igraph_2.3.4         
-    ##  [46] tidyselect_1.2.1      abind_1.4-8           yaml_2.3.12          
-    ##  [49] codetools_0.2-20      listenv_1.1.0         lattice_0.23-1       
-    ##  [52] tibble_3.3.1          plyr_1.8.9            S7_1.0.0             
-    ##  [55] evaluate_1.0.5        Rtsne_0.17            future_1.82.0        
-    ##  [58] fastDummies_1.7.6     desc_1.4.3            pillar_1.11.1        
-    ##  [61] MatrixGenerics_1.24.0 Seurat_6.0.1          KernSmooth_2.23-27   
-    ##  [64] stats4_4.6.2          generics_0.1.4        RcppHNSW_0.7.0       
-    ##  [67] sp_2.2-4              S4Vectors_0.50.3      ggplot2_4.0.4        
-    ##  [70] scales_1.4.0          globals_0.20.0        glue_1.8.1           
-    ##  [73] tools_4.6.2           data.table_1.18.6.1   RSpectra_0.16-2      
-    ##  [76] SigBridgeRUtils_0.2.7 RANN_2.6.3            fs_2.1.0             
-    ##  [79] dotCall64_1.2         cowplot_1.2.0         grid_4.6.2           
-    ##  [82] patchwork_1.3.2       cli_3.6.6             textshaping_1.1.0    
-    ##  [85] spam_2.11-4           S4Arrays_1.12.1       dplyr_1.2.1          
-    ##  [88] uwot_0.2.5            gtable_0.3.6          pls_2.9-0            
-    ##  [91] sass_0.5.0            digest_0.6.39         progressr_1.1.0      
-    ##  [94] BiocGenerics_0.58.1   SparseArray_1.12.3    ggrepel_0.9.8        
-    ##  [97] htmlwidgets_1.6.4     SeuratObject_5.4.0    farver_2.1.2         
-    ## [100] htmltools_0.5.9       pkgdown_2.2.1         lifecycle_1.0.5      
-    ## [103] httr_1.4.9            MASS_7.3-66
+    ##   [1] tidyselect_1.2.1      dplyr_1.2.1           farver_2.1.2         
+    ##   [4] S7_1.0.0              fastmap_1.2.0         RANN_2.6.3           
+    ##   [7] digest_0.6.39         dotCall64_1.2         lifecycle_1.0.5      
+    ##  [10] cluster_2.1.8.3       SeuratObject_5.4.0    magrittr_2.0.5       
+    ##  [13] compiler_4.6.2        rlang_1.3.0           sass_0.5.0           
+    ##  [16] tools_4.6.2           igraph_2.3.4          yaml_2.3.12          
+    ##  [19] data.table_1.18.6.1   knitr_1.52            S4Arrays_1.12.1      
+    ##  [22] sp_2.2-4              reticulate_1.47.0     DelayedArray_0.38.2  
+    ##  [25] plyr_1.8.9            RColorBrewer_1.1-3    abind_1.4-8          
+    ##  [28] KernSmooth_2.23-27    Rtsne_0.17            purrr_1.2.2          
+    ##  [31] BiocGenerics_0.58.1   desc_1.4.3            grid_4.6.2           
+    ##  [34] stats4_4.6.2          RcppHNSW_0.7.0        fastDummies_1.7.6    
+    ##  [37] beachmat_2.28.0       future_1.82.0         progressr_1.1.0      
+    ##  [40] ggplot2_4.0.5         globals_0.20.0        scales_1.4.0         
+    ##  [43] MASS_7.3-66           ggridges_0.5.7        cli_3.6.6            
+    ##  [46] rmarkdown_2.32        ragg_1.5.2            generics_0.1.4       
+    ##  [49] Seurat_6.0.1          otel_0.3.0            sctransform_0.4.3    
+    ##  [52] ica_1.0-3             future.apply_1.21.0   RSpectra_0.16-2      
+    ##  [55] reshape2_1.4.5        httr_1.4.9            pbapply_1.7-5        
+    ##  [58] cachem_1.1.0          stringr_1.6.0         parallel_4.6.2       
+    ##  [61] XVector_0.52.0        matrixStats_1.5.0     vctrs_0.7.3          
+    ##  [64] Matrix_1.7-6          jsonlite_2.0.0        patchwork_1.3.2      
+    ##  [67] IRanges_2.46.0        S4Vectors_0.50.3      ggrepel_0.9.8        
+    ##  [70] scattermore_1.2       irlba_2.4.1           listenv_1.1.0        
+    ##  [73] systemfonts_1.3.5     jquerylib_0.1.4       pls_2.9-0            
+    ##  [76] glue_1.8.1            parallelly_1.50.0     spam_2.11-4          
+    ##  [79] pkgdown_2.2.1         chk_0.11.0            SigBridgeRUtils_0.2.7
+    ##  [82] codetools_0.2-20      uwot_0.2.5            cowplot_1.2.0        
+    ##  [85] stringi_1.8.9         RcppAnnoy_0.0.23      gtable_0.3.6         
+    ##  [88] tibble_3.3.1          pillar_1.11.1         htmltools_0.5.9      
+    ##  [91] R6_2.6.1              textshaping_1.1.0     evaluate_1.0.5       
+    ##  [94] lattice_0.23-1        png_0.1-9             bslib_0.12.0         
+    ##  [97] Rcpp_1.1.2            gridExtra_2.3.1       SparseArray_1.12.3   
+    ## [100] xfun_0.63             fs_2.1.0              MatrixGenerics_1.24.0
+    ## [103] pkgconfig_2.0.3
 
 ------------------------------------------------------------------------
 

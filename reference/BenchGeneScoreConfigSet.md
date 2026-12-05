@@ -32,10 +32,9 @@ BenchGeneScoreConfigSet(
   Additional named arguments forwarded to the selected scoring backend.
   They are matched against the backend's formal arguments and, when a
   method needs two calls, split over its stages (e.g.
-  [`GSVA::ssgseaParam()`](https://rdrr.io/pkg/GSVA/man/ssgseaParam-class.html)
-  and [`GSVA::gsva()`](https://rdrr.io/pkg/GSVA/man/gsva.html) for
-  `"ssGSEA"`). Case variants of the function's own arguments are
-  resolved to their canonical names.
+  `GSVA::ssgseaParam()` and `GSVA::gsva()` for `"ssGSEA"`). Case
+  variants of the function's own arguments are resolved to their
+  canonical names.
 
 ## Value
 
@@ -56,8 +55,8 @@ Other ConfigSet:
 ## Examples
 
 ``` r
+if (FALSE) { # rlang::is_installed("GSVA")
 BenchGeneScoreConfigSet(method = "ssGSEA")
-#> $method
-#> [1] "ssGSEA"
-#> 
+
+}
 ```

@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">SigBridgeR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,7 +48,7 @@
     <li><a class="dropdown-item" href="../articles/Benchmark_GeneScore.html"><span class="fa fa-chart-line"></span> Benchmark Methods - Gene Set Scoring</a></li>
     <li><a class="dropdown-item" href="../articles/Benchmark_Memory.html"><span class="fa fa-clock"></span> Benchmark Methods - Time and Memory</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="../articles/Extending_ScreenMethod.html"><span class="fa fa-code-branch"></span> Extending SigBridgeR with Custom Algorithm"</a></li>
+    <li><a class="dropdown-item" href="../articles/Extending_ScreenMethod.html"><span class="fa fa-code-branch"></span> Extending SigBridgeR with Custom Algorithm</a></li>
     <li><a class="dropdown-item" href="../articles/Extending_Seurat.html"><span class="fa fa-code-branch"></span> Extend Seurat Preprocessing Pipeline (Deprecated)</a></li>
     <li><a class="dropdown-item" href="../articles/Extending_Annotation.html"><span class="fa fa-code-branch"></span> Extend Annotate Pipeline</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -82,7 +82,7 @@
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Get Started with SigBridgeR</h1>
             
-            <h4 data-toc-skip class="date">2026-11-27</h4>
+            <h4 data-toc-skip class="date">2026-12-05</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/WangLabCSU/SigBridgeR/blob/main/vignettes/Quick_Start.Rmd" class="external-link"><code>vignettes/Quick_Start.Rmd</code></a></small>
       <div class="d-none name"><code>Quick_Start.Rmd</code></div>
@@ -178,12 +178,12 @@ based on the cell names. Metadata will be merged as well.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">scissor_pos</span>, <span class="va">scpas_pos</span><span class="op">)</span> <span class="op"><a href="https://rdrr.io/pkg/zeallot/man/operator.html" class="external-link">%&lt;-%</a></span></span>
 <span>  <span class="fu">purrr</span><span class="fu">::</span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">map</a></span><span class="op">(</span></span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"scissor"</span>, <span class="st">"scPAS"</span><span class="op">)</span>,</span>
-<span>    <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/pkg/BiocGenerics/man/row_colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">merged_seurat</span><span class="op">)</span><span class="op">[</span></span>
+<span>    <span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">merged_seurat</span><span class="op">)</span><span class="op">[</span></span>
 <span>      <span class="fu"><a href="https://rdrr.io/r/base/which.html" class="external-link">which</a></span><span class="op">(</span><span class="va">merged_seurat</span><span class="op">[[</span><span class="va">.x</span><span class="op">]</span><span class="op">]</span> <span class="op">==</span> <span class="st">"Positive"</span><span class="op">)</span></span>
 <span>    <span class="op">]</span></span>
 <span>  <span class="op">)</span></span>
 <span></span>
-<span><span class="va">all_cells</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/BiocGenerics/man/row_colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">seurat_obj</span><span class="op">)</span></span>
+<span><span class="va">all_cells</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">seurat_obj</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">pos_venn</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  scissor <span class="op">=</span> <span class="va">scissor_pos</span>,</span>
@@ -193,7 +193,7 @@ based on the cell names. Metadata will be merged as well.</p>
 <span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">123</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">venn_plot</span> <span class="op">&lt;-</span> <span class="fu">ggVennDiagram</span><span class="fu">::</span><span class="fu"><a href="https://gaospecial.github.io/ggVennDiagram/reference/ggVennDiagram.html" class="external-link">ggVennDiagram</a></span><span class="op">(</span></span>
+<span><span class="va">venn_plot</span> <span class="op">&lt;-</span> <span class="fu">ggVennDiagram</span><span class="fu">::</span><span class="fu">ggVennDiagram</span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="va">pos_venn</span>,</span>
 <span>  <span class="co"># * the labels of each group to be shown on the diagram</span></span>
 <span>  category.names <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>

@@ -9,7 +9,7 @@ and measures its wall time and memory footprint with bench::mark()."><meta prope
 
     <a class="navbar-brand me-2" href="../index.html">SigBridgeR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -30,7 +30,7 @@ and measures its wall time and memory footprint with bench::mark()."><meta prope
     <li><a class="dropdown-item" href="../articles/Benchmark_GeneScore.html"><span class="fa fa-chart-line"></span> Benchmark Methods - Gene Set Scoring</a></li>
     <li><a class="dropdown-item" href="../articles/Benchmark_Memory.html"><span class="fa fa-clock"></span> Benchmark Methods - Time and Memory</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="../articles/Extending_ScreenMethod.html"><span class="fa fa-code-branch"></span> Extending SigBridgeR with Custom Algorithm"</a></li>
+    <li><a class="dropdown-item" href="../articles/Extending_ScreenMethod.html"><span class="fa fa-code-branch"></span> Extending SigBridgeR with Custom Algorithm</a></li>
     <li><a class="dropdown-item" href="../articles/Extending_Seurat.html"><span class="fa fa-code-branch"></span> Extend Seurat Preprocessing Pipeline (Deprecated)</a></li>
     <li><a class="dropdown-item" href="../articles/Extending_Annotation.html"><span class="fa fa-code-branch"></span> Extend Annotate Pipeline</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -59,7 +59,7 @@ and measures its wall time and memory footprint with bench::mark()."><meta prope
 
     <div class="ref-description section level2">
     <p>Runs every screening method listed in a <a href="BenchMemoryConfig.html">BenchMemoryConfig</a> on the same data
-and measures its wall time and memory footprint with <code><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">bench::mark()</a></code>.</p>
+and measures its wall time and memory footprint with <code>bench::mark()</code>.</p>
     </div>
 
     <div class="section level2">
@@ -93,7 +93,7 @@ Default: <code>getFuncOption("verbose")</code>.</p></dd>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A <code>data.table</code> with one row per screening method per round. Each row
-contains the <code><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">bench::mark()</a></code> columns (<code>min</code>, <code>median</code>, <code>itr/sec</code>,
+contains the <code>bench::mark()</code> columns (<code>min</code>, <code>median</code>, <code>itr/sec</code>,
 <code>mem_alloc</code>, <code>n_itr</code>, <code>n_gc</code>, <code>total_time</code>, ...), with <code>expression</code>
 replaced by the method name, plus <code>method_name</code>, <code>round</code>, <code>position</code>,
 <code>status</code>, <code>error</code>, <code>mem_peak_mb</code>, <code>rss_peak_mb</code> and <code>elapsed</code>. Successful
@@ -115,7 +115,7 @@ runtimes or large result objects into the next measurement. The child is
 always terminated on exit so it cannot outlive the call, and <code>timeout_sec</code>
 bounds the wall time of a single method in a single round.</p>
 <p>Three memory numbers are reported because they mean different things:</p><ul><li><p><code>mem_alloc</code> - bytes allocated during the run (allocation churn, from
-<code><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">bench::mark()</a></code>).</p></li>
+<code>bench::mark()</code>).</p></li>
 <li><p><code>mem_peak_mb</code> - peak R heap high-water mark, from <code>gc(reset = TRUE)</code>.</p></li>
 <li><p><code>rss_peak_mb</code> - peak process resident set size, recorded only when
 <code>measure_rss = TRUE</code> (Linux only).</p></li>
@@ -135,13 +135,13 @@ round.</p></li>
 before staging the inputs. Set to <code>FALSE</code> to skip the probe and its full
 <code><a href="https://rdrr.io/r/base/gc.html" class="external-link">gc()</a></code>.</p></li>
 <li><p><code>min_iterations</code>, <code>max_iterations</code> (<code>1L</code>, <code>1L</code>): iteration bounds passed
-to <code><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">bench::mark()</a></code>.</p></li>
+to <code>bench::mark()</code>.</p></li>
 <li><p><code>order</code> (<code>"random"</code>): <code>"random"</code> shuffles methods within each round using
 <code>seed</code> plus the round number; <code>"fixed"</code> keeps the given order.</p></li>
 <li><p><code>seed</code> (<code>getFuncOption("seed")</code>): base seed for shuffling and for each
 measurement child.</p></li>
 <li><p><code>memory</code>, <code>filter_gc</code>, <code>check</code>, <code>min_time</code>, <code>relative</code>, <code>time_unit</code>:
-forwarded to <code><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">bench::mark()</a></code>.</p></li>
+forwarded to <code>bench::mark()</code>.</p></li>
 <li><p><code>measure_rss</code> (<code>FALSE</code>): also record peak process RSS (Linux only).</p></li>
 <li><p><code>on_failure</code> (<code>"skip"</code>): <code>"skip"</code> records the failure and continues,
 <code>"stop"</code> aborts the whole benchmark.</p></li>
@@ -151,7 +151,7 @@ round; use <code>Inf</code> to disable the limit.</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><code><a href="BenchMemoryConfig.html">BenchMemoryConfig()</a></code>, <code><a href="BenchMemoryConfigSet.html">BenchMemoryConfigSet()</a></code>, <code><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">bench::mark()</a></code></p>
+    <div class="dont-index"><p><code><a href="BenchMemoryConfig.html">BenchMemoryConfig()</a></code>, <code><a href="BenchMemoryConfigSet.html">BenchMemoryConfigSet()</a></code>, <code>bench::mark()</code></p>
 <p>Other Benchmark:
 <code><a href="BenchAcc.html">BenchAcc()</a></code>,
 <code><a href="BenchGSEA.html">BenchGSEA()</a></code>,

@@ -1,11 +1,10 @@
 # Measure One Screening Method
 
-Runs `method_name` once inside
-[`bench::mark()`](https://bench.r-lib.org/reference/mark.html) in an
-isolated [`callr::r_bg()`](https://callr.r-lib.org/reference/r_bg.html)
-child and returns a one-row table with the timing and memory metrics.
-The parent supervises the child: its pipes are drained while it runs,
-and it is killed when `bench_config$timeout_sec` is exceeded.
+Runs `method_name` once inside `bench::mark()` in an isolated
+[`callr::r_bg()`](https://callr.r-lib.org/reference/r_bg.html) child and
+returns a one-row table with the timing and memory metrics. The parent
+supervises the child: its pipes are drained while it runs, and it is
+killed when `bench_config$timeout_sec` is exceeded.
 
 ## Usage
 
@@ -30,7 +29,7 @@ bench_mem_measure(
   object supplying `label_type`, `phenotype_class` and the
   `bench_config` controls (`seed`, `set_threads`, `measure_rss`,
   `on_failure`, `timeout_sec`, and the arguments forwarded to
-  [`bench::mark()`](https://bench.r-lib.org/reference/mark.html)).
+  `bench::mark()`).
 
 - method_name:
 
@@ -61,19 +60,18 @@ bench_mem_measure(
 
 ## Value
 
-A one-row `data.table`: the
-[`bench::mark()`](https://bench.r-lib.org/reference/mark.html) columns,
-with `expression` replaced by `method_name`, plus `method_name`,
-`round`, `position`, `status`, `error`, `mem_peak_mb`, `rss_peak_mb` and
-`elapsed` (total wall-clock seconds of the child run).
+A one-row `data.table`: the `bench::mark()` columns, with `expression`
+replaced by `method_name`, plus `method_name`, `round`, `position`,
+`status`, `error`, `mem_peak_mb`, `rss_peak_mb` and `elapsed` (total
+wall-clock seconds of the child run).
 
 ## Details
 
 The child sets the configured seed and threads, loads the inputs from
 `tmp_dir`, and runs
 [`Screen()`](https://wanglabcsu.github.io/sigbridger/reference/Screen.md)
-through [`bench::mark()`](https://bench.r-lib.org/reference/mark.html).
-It returns the mark result together with the R heap peak
+through `bench::mark()`. It returns the mark result together with the R
+heap peak
 ([`bench_heap_used_mb()`](https://wanglabcsu.github.io/sigbridger/reference/bench_heap_used_mb.md))
 and, when `measure_rss` is enabled, the process RSS peak
 (\`bench_peak_rss_mb()“).

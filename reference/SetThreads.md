@@ -50,8 +50,7 @@ SetThreads(
 
   Integer. Thread count for WGCNA (default: inherited from
   `max(threads, 2L)`). Values below 2 are raised to 2, because
-  [`WGCNA::enableWGCNAThreads()`](https://rdrr.io/pkg/WGCNA/man/allowWGCNAThreads.html)
-  requires at least two threads.
+  `WGCNA::enableWGCNAThreads()` requires at least two threads.
 
 - seurat:
 

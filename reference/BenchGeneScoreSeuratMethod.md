@@ -70,8 +70,7 @@ BenchGeneScoreSeurat.AddModuleScore(
 
 The score matrix of the wrapped backend, with gene sets in rows and
 cells in columns, except `"AUCell"`, which returns the
-[`AUCell::AUCell_calcAUC()`](https://rdrr.io/pkg/AUCell/man/AUCell_calcAUC.html)
-object whose AUC matrix uses the same layout.
+`AUCell::AUCell_calcAUC()` object whose AUC matrix uses the same layout.
 
 ## Details
 
@@ -80,20 +79,16 @@ Expression values are always taken with
 so the backend receives a plain gene-by-cell matrix. Each backend then
 does its own housekeeping:
 
-- `ssGSEA` splits `...` between
-  [`GSVA::ssgseaParam()`](https://rdrr.io/pkg/GSVA/man/ssgseaParam-class.html)
-  and [`GSVA::gsva()`](https://rdrr.io/pkg/GSVA/man/gsva.html);
+- `ssGSEA` splits `...` between `GSVA::ssgseaParam()` and
+  `GSVA::gsva()`;
 
-- `AUCell` splits `...` between
-  [`AUCell::AUCell_buildRankings()`](https://rdrr.io/pkg/AUCell/man/AUCell_buildRankings.html)
-  and
-  [`AUCell::AUCell_calcAUC()`](https://rdrr.io/pkg/AUCell/man/AUCell_calcAUC.html),
-  and builds the rankings with `plotStats = FALSE`;
+- `AUCell` splits `...` between `AUCell::AUCell_buildRankings()` and
+  `AUCell::AUCell_calcAUC()`, and builds the rankings with
+  `plotStats = FALSE`;
 
-- `UCell` passes everything to
-  [`UCell::ScoreSignatures_UCell()`](https://rdrr.io/pkg/UCell/man/ScoreSignatures_UCell.html)
-  with `name = ""` so that gene-set names stay untouched, then
-  transposes the cell-by-gene-set result;
+- `UCell` passes everything to `UCell::ScoreSignatures_UCell()` with
+  `name = ""` so that gene-set names stay untouched, then transposes the
+  cell-by-gene-set result;
 
 - `AddModuleScore` keeps only the genes present in `assay`, drops the
   gene sets that become empty, and aborts when none of them is left.

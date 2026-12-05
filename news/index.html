@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">SigBridgeR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -28,7 +28,7 @@
     <li><a class="dropdown-item" href="../articles/Benchmark_GeneScore.html"><span class="fa fa-chart-line"></span> Benchmark Methods - Gene Set Scoring</a></li>
     <li><a class="dropdown-item" href="../articles/Benchmark_Memory.html"><span class="fa fa-clock"></span> Benchmark Methods - Time and Memory</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="../articles/Extending_ScreenMethod.html"><span class="fa fa-code-branch"></span> Extending SigBridgeR with Custom Algorithm"</a></li>
+    <li><a class="dropdown-item" href="../articles/Extending_ScreenMethod.html"><span class="fa fa-code-branch"></span> Extending SigBridgeR with Custom Algorithm</a></li>
     <li><a class="dropdown-item" href="../articles/Extending_Seurat.html"><span class="fa fa-code-branch"></span> Extend Seurat Preprocessing Pipeline (Deprecated)</a></li>
     <li><a class="dropdown-item" href="../articles/Extending_Annotation.html"><span class="fa fa-code-branch"></span> Extend Annotate Pipeline</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -54,6 +54,30 @@
       <small>Source: <a href="https://github.com/WangLabCSU/SigBridgeR/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="4.0.1" id="sigbridger-401">SigBridgeR 4.0.1<a class="anchor" aria-label="anchor" href="#sigbridger-401"></a></h2>
+<div class="section level3">
+<h3 id="new-features-4-0-1">NEW FEATURES<a class="anchor" aria-label="anchor" href="#new-features-4-0-1"></a></h3>
+<ul><li>Added <code><a href="../reference/SCDenorm.html">SCDenorm()</a></code>, which recovers a raw count matrix from a log-normalized one by reversing the log transform and the per-cell total-count scaling (scDenorm, GigaScience 2026). The scaling factor of each cell is inferred from its smallest distinct values; <code>method</code> selects the <code>"Top2"</code> or <code>"Reg"</code> estimator, and <code>rint</code>, <code>float16</code> and <code>cutoff</code> control integer recovery.</li>
+<li>
+<code><a href="../reference/SCDenorm.html">SCDenorm()</a></code> resolves the transformation itself: <code>base = NULL</code> votes over <code>e</code>, no-log, <code>2</code> and <code>10</code> from up to 100 non-empty cells per group, <code>base = "auto"</code> fits base and constant by optimization, <code>"none"</code> skips the log step, and <code>cont</code> accepts a candidate vector (<code>c(1, 0.1, 0.01, 0.001, 0)</code>).</li>
+<li>
+<code><a href="../reference/SCDenorm.html">SCDenorm()</a></code> accepts any <code>beachmat</code>-supported matrix (<code>dgCMatrix</code>, <code>DelayedMatrix</code>, base matrix), both orientations via <code>gxc</code>, per-group denormalization via <code>by</code> (e.g. <code>seu$orig.ident</code>), <code>drop_failed</code> for cells whose factor cannot be found, and <code>nthreads</code>-parallel cell-wise extraction.</li>
+<li>Added the internal C++ helpers backing <code><a href="../reference/SCDenorm.html">SCDenorm()</a></code>: <code><a href="../reference/denormalize_cpp.html">denormalize_cpp()</a></code>, <code><a href="../reference/unscale_cpp.html">unscale_cpp()</a></code>, <code><a href="../reference/select_base_cpp.html">select_base_cpp()</a></code> and <code><a href="../reference/first_two_cpp.html">first_two_cpp()</a></code>. <code><a href="../reference/denormalize_cpp.html">denormalize_cpp()</a></code> selects parameters per group and denormalizes in a single call, and all R callbacks (including the <code>"auto"</code> optimizer) run before the parallel section starts.</li>
+<li>Added <code><a href="../reference/resolve_param_case0.html">resolve_param_case0()</a></code>, a C++ variant of <code><a href="../reference/resolve_param_case.html">resolve_param_case()</a></code> for canonical parameters that are not lists (scalars, vectors, functions). Matched values are assigned into the calling frame as is, without type checks or merging, and unmatched <code>...</code> elements are returned in their original order.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="minor-improvements-4-0-1">MINOR IMPROVEMENTS<a class="anchor" aria-label="anchor" href="#minor-improvements-4-0-1"></a></h3>
+<ul><li>
+<code><a href="../reference/BenchMemoryConfigSet.html">BenchMemoryConfigSet()</a></code> and <code><a href="../reference/BenchGeneScoreConfigSet.html">BenchGeneScoreConfigSet()</a></code> now resolve <code>...</code> through <code><a href="../reference/resolve_param_case0.html">resolve_param_case0()</a></code> instead of <code>resolve_param_case(..., lower_inner = FALSE)</code>, since their parameters are not lists.</li>
+<li>
+<code>.onLoad()</code> registers the <code>beachmat</code> executor via <code>setup_parallel_executor(beachmat::getExecutor())</code>, making R access from <code>tatami</code> parallel sections thread-safe.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="documentation-4-0-1">DOCUMENTATION<a class="anchor" aria-label="anchor" href="#documentation-4-0-1"></a></h3>
+<ul><li>Fixed image paths in <code>Full_Tutorial</code> and <code>Spatial_Transcriptome</code> (stray <code>vignettes/</code> prefix), fenced the <code>fraction_list</code> tree so it renders as code, removed a stray quote in the <code>_pkgdown.yml</code> navbar entry, and refreshed the workflow figure.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="4.0.0" id="sigbridger-400">SigBridgeR 4.0.0<a class="anchor" aria-label="anchor" href="#sigbridger-400"></a></h2>
 <div class="section level3">

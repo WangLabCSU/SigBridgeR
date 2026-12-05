@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">SigBridgeR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,7 +48,7 @@
     <li><a class="dropdown-item" href="../articles/Benchmark_GeneScore.html"><span class="fa fa-chart-line"></span> Benchmark Methods - Gene Set Scoring</a></li>
     <li><a class="dropdown-item" href="../articles/Benchmark_Memory.html"><span class="fa fa-clock"></span> Benchmark Methods - Time and Memory</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="../articles/Extending_ScreenMethod.html"><span class="fa fa-code-branch"></span> Extending SigBridgeR with Custom Algorithm"</a></li>
+    <li><a class="dropdown-item" href="../articles/Extending_ScreenMethod.html"><span class="fa fa-code-branch"></span> Extending SigBridgeR with Custom Algorithm</a></li>
     <li><a class="dropdown-item" href="../articles/Extending_Seurat.html"><span class="fa fa-code-branch"></span> Extend Seurat Preprocessing Pipeline (Deprecated)</a></li>
     <li><a class="dropdown-item" href="../articles/Extending_Annotation.html"><span class="fa fa-code-branch"></span> Extend Annotate Pipeline</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -194,7 +194,7 @@ fill in only the methods you need.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/BenchMemory.html">BenchMemory</a></span><span class="op">(</span><span class="va">config</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
 <p>The result is a <code>data.table</code> with one row per method per
-round. It contains the columns returned by <code><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">bench::mark()</a></code>
+round. It contains the columns returned by <code>bench::mark()</code>
 (<code>min</code>, <code>median</code>, <code>itr/sec</code>,
 <code>mem_alloc</code>, <code>n_itr</code>, <code>n_gc</code>,
 <code>total_time</code>, …), plus the benchmark bookkeeping columns:</p>
@@ -350,7 +350,7 @@ benchmark</td>
 <td>
 <code>1L</code>, <code>1L</code>
 </td>
-<td>Iteration bounds for <code><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">bench::mark()</a></code>
+<td>Iteration bounds for <code>bench::mark()</code>
 </td>
 </tr>
 <tr class="even">
@@ -360,8 +360,8 @@ benchmark</td>
 <code>time_unit</code>
 </td>
 <td>
-<code><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">bench::mark()</a></code> defaults</td>
-<td>Forwarded to <code><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">bench::mark()</a></code>
+<code>bench::mark()</code> defaults</td>
+<td>Forwarded to <code>bench::mark()</code>
 </td>
 </tr>
 </tbody>
@@ -428,7 +428,7 @@ interface.</li>
 <code><a href="../reference/BenchGeneScore.html">BenchGeneScore()</a></code> for accuracy, functional signal and
 cell-level pathway scores.</li>
 <li>
-<code><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">bench::mark()</a></code> for the timing and allocation
+<code>bench::mark()</code> for the timing and allocation
 measurements.</li>
 </ul>
 </div>

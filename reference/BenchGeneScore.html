@@ -13,7 +13,7 @@ different screening methods can be compared on a common ground."><meta property=
 
     <a class="navbar-brand me-2" href="../index.html">SigBridgeR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -34,7 +34,7 @@ different screening methods can be compared on a common ground."><meta property=
     <li><a class="dropdown-item" href="../articles/Benchmark_GeneScore.html"><span class="fa fa-chart-line"></span> Benchmark Methods - Gene Set Scoring</a></li>
     <li><a class="dropdown-item" href="../articles/Benchmark_Memory.html"><span class="fa fa-clock"></span> Benchmark Methods - Time and Memory</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="../articles/Extending_ScreenMethod.html"><span class="fa fa-code-branch"></span> Extending SigBridgeR with Custom Algorithm"</a></li>
+    <li><a class="dropdown-item" href="../articles/Extending_ScreenMethod.html"><span class="fa fa-code-branch"></span> Extending SigBridgeR with Custom Algorithm</a></li>
     <li><a class="dropdown-item" href="../articles/Extending_Seurat.html"><span class="fa fa-code-branch"></span> Extend Seurat Preprocessing Pipeline (Deprecated)</a></li>
     <li><a class="dropdown-item" href="../articles/Extending_Annotation.html"><span class="fa fa-code-branch"></span> Extend Annotate Pipeline</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -102,10 +102,10 @@ single pass.</p></li>
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Additional named arguments forwarded to the selected backend.
 Arguments are matched against the formal argument names of the backend and
-split automatically over the two stages when a method needs two calls:</p><ul><li><p><code>"ssGSEA"</code>: <code><a href="https://rdrr.io/pkg/GSVA/man/ssgseaParam-class.html" class="external-link">GSVA::ssgseaParam()</a></code> and <code><a href="https://rdrr.io/pkg/GSVA/man/gsva.html" class="external-link">GSVA::gsva()</a></code>;</p></li>
-<li><p><code>"AUCell"</code>: <code><a href="https://rdrr.io/pkg/AUCell/man/AUCell_buildRankings.html" class="external-link">AUCell::AUCell_buildRankings()</a></code> and
-<code><a href="https://rdrr.io/pkg/AUCell/man/AUCell_calcAUC.html" class="external-link">AUCell::AUCell_calcAUC()</a></code>;</p></li>
-<li><p><code>"UCell"</code>: <code><a href="https://rdrr.io/pkg/UCell/man/ScoreSignatures_UCell.html" class="external-link">UCell::ScoreSignatures_UCell()</a></code>;</p></li>
+split automatically over the two stages when a method needs two calls:</p><ul><li><p><code>"ssGSEA"</code>: <code>GSVA::ssgseaParam()</code> and <code>GSVA::gsva()</code>;</p></li>
+<li><p><code>"AUCell"</code>: <code>AUCell::AUCell_buildRankings()</code> and
+<code>AUCell::AUCell_calcAUC()</code>;</p></li>
+<li><p><code>"UCell"</code>: <code>UCell::ScoreSignatures_UCell()</code>;</p></li>
 <li><p><code>"AddModuleScore"</code>: <code><a href="https://satijalab.org/seurat/reference/AddModuleScore.html" class="external-link">Seurat::AddModuleScore()</a></code>.</p></li>
 </ul></dd>
 
@@ -192,8 +192,8 @@ only meaningful for a manual inspection.</p></li>
 <span class="r-in"><span>  Second <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"Gene"</span>, <span class="fl">6</span><span class="op">:</span><span class="fl">10</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">scores</span> <span class="op">&lt;-</span> <span class="kw"><a href="https://rdrr.io/r/base/try.html" class="external-link">try</a></span><span class="op">(</span><span class="fu">BenchGeneScore</span><span class="op">(</span><span class="va">obj</span>, <span class="va">pathways</span>, method <span class="op">=</span> <span class="st">"ssGSEA"</span>, verbose <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span><span class="op">)</span> <span class="co"># require GSVA</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> 100 nonzeros (less than 2^31) and 0.00% sparsity</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #BBBB00;">!</span> Input expression data is sparse, but the ssGSEA algorithm does not deal with sparsity in any specific way, and data will be converted into a dense matrix format</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> Error in BenchGeneScore(obj, pathways, method = "ssGSEA", verbose = FALSE) : </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   The package "GSVA" is required.</span>
 <span class="r-in"><span><span class="co"># }</span></span></span>
 </code></pre></div>
     </div>

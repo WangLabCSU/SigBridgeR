@@ -121,10 +121,9 @@ res <- BenchMemory(config, verbose = FALSE)
 ```
 
 The result is a `data.table` with one row per method per round. It
-contains the columns returned by
-[`bench::mark()`](https://bench.r-lib.org/reference/mark.html) (`min`,
-`median`, `itr/sec`, `mem_alloc`, `n_itr`, `n_gc`, `total_time`, …),
-plus the benchmark bookkeeping columns:
+contains the columns returned by `bench::mark()` (`min`, `median`,
+`itr/sec`, `mem_alloc`, `n_itr`, `n_gc`, `total_time`, …), plus the
+benchmark bookkeeping columns:
 
 | Column | Meaning |
 |----|----|
@@ -198,8 +197,8 @@ collects and validates the controls. The most important ones are:
 | `set_threads` | `1L` | Pin each child process to this many threads |
 | `measure_rss` | `FALSE` | Also record peak process RSS (Linux only) |
 | `probe_resources` | `TRUE` | Collect a machine resource summary before staging the inputs |
-| `min_iterations`, `max_iterations` | `1L`, `1L` | Iteration bounds for [`bench::mark()`](https://bench.r-lib.org/reference/mark.html) |
-| `memory`, `filter_gc`, `check`, `min_time`, `relative`, `time_unit` | [`bench::mark()`](https://bench.r-lib.org/reference/mark.html) defaults | Forwarded to [`bench::mark()`](https://bench.r-lib.org/reference/mark.html) |
+| `min_iterations`, `max_iterations` | `1L`, `1L` | Iteration bounds for `bench::mark()` |
+| `memory`, `filter_gc`, `check`, `min_time`, `relative`, `time_unit` | `bench::mark()` defaults | Forwarded to `bench::mark()` |
 
 A few practical choices:
 
@@ -248,5 +247,4 @@ machines, but the relative ranking is often stable.
   and
   [`BenchGeneScore()`](https://wanglabcsu.github.io/sigbridger/reference/BenchGeneScore.md)
   for accuracy, functional signal and cell-level pathway scores.
-- [`bench::mark()`](https://bench.r-lib.org/reference/mark.html) for the
-  timing and allocation measurements.
+- `bench::mark()` for the timing and allocation measurements.

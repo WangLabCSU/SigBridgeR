@@ -3,7 +3,7 @@
 ``` r
 
 library(SigBridgeR)
-#> ✔ SigBridgeR v4.0.0 loaded [390 ms]
+#> ✔ SigBridgeR v4.0.1 loaded [3 s]
 ```
 
 ## Extend Cell Type Annotation Methods
@@ -44,12 +44,12 @@ names(SCAnnotateStrategy)
 
 InterceptStrategy("SCAnnotateStrategy")
 #> # A tibble: 4 × 5
-#>   sigbridger_version method_name  method_version executor  name        
-#>   <chr>              <chr>        <chr>          <list>    <chr>       
-#> 1 4.0.0              mLLMCelltype 2.0.8          <chr [2]> mLLMCelltype
-#> 2 4.0.0              CellTypist   1.7.1          <chr [2]> CellTypist  
-#> 3 4.0.0              SingleR      2.14.2         <chr [2]> SingleR     
-#> 4 4.0.0              my_method    NA             <chr [2]> my_method
+#>   sigbridger_version method_name  executor  name         method_version
+#>   <chr>              <chr>        <list>    <chr>        <chr>         
+#> 1 4.0.1              mLLMCelltype <chr [2]> mLLMCelltype NA            
+#> 2 4.0.1              CellTypist   <chr [2]> CellTypist   1.7.1         
+#> 3 4.0.1              SingleR      <chr [2]> SingleR      NA            
+#> 4 4.0.1              my_method    <chr [2]> my_method    NA
 ```
 
 Here are some recommendations for user-defined cell annotation
@@ -83,24 +83,27 @@ functions.
     #> [1] stats     graphics  grDevices utils     datasets  methods   base     
     #> 
     #> other attached packages:
-    #> [1] SigBridgeR_4.0.0
+    #> [1] SigBridgeR_4.0.1
     #> 
     #> loaded via a namespace (and not attached):
-    #>  [1] Matrix_1.7-6          gtable_0.3.6          jsonlite_2.0.0       
-    #>  [4] dplyr_1.2.1           compiler_4.6.2        tidyselect_1.2.1     
-    #>  [7] Rcpp_1.1.2            jquerylib_0.1.4       png_0.1-9            
-    #> [10] systemfonts_1.3.4     scales_1.4.0          textshaping_1.1.0    
-    #> [13] yaml_2.3.12           fastmap_1.2.0         lattice_0.23-1       
-    #> [16] reticulate_1.47.0     ggplot2_4.0.4         R6_2.6.1             
-    #> [19] SigBridgeRUtils_0.2.7 generics_0.1.4        knitr_1.52           
-    #> [22] htmlwidgets_1.6.4     tibble_3.3.1          desc_1.4.3           
-    #> [25] bslib_0.12.0          pillar_1.11.1         RColorBrewer_1.1-3   
-    #> [28] rlang_1.3.0           utf8_1.2.6            cachem_1.1.0         
-    #> [31] xfun_0.62             fs_2.1.0              sass_0.5.0           
-    #> [34] S7_1.0.0              otel_0.3.0            cli_3.6.6            
-    #> [37] pkgdown_2.2.1         magrittr_2.0.5        digest_0.6.39        
-    #> [40] grid_4.6.2            lifecycle_1.0.5       vctrs_0.7.3          
-    #> [43] evaluate_1.0.5        glue_1.8.1            data.table_1.18.6.1  
-    #> [46] farver_2.1.2          ragg_1.5.2            rmarkdown_2.32       
-    #> [49] purrr_1.2.2           pkgconfig_2.0.3       tools_4.6.2          
-    #> [52] htmltools_0.5.9
+    #>  [1] utf8_1.2.6            sass_0.5.0            generics_0.1.4       
+    #>  [4] SparseArray_1.12.3    SigBridgeRUtils_0.2.7 lattice_0.23-1       
+    #>  [7] digest_0.6.39         magrittr_2.0.5        evaluate_1.0.5       
+    #> [10] grid_4.6.2            RColorBrewer_1.1-3    fastmap_1.2.0        
+    #> [13] jsonlite_2.0.0        Matrix_1.7-6          purrr_1.2.2          
+    #> [16] scales_1.4.0          textshaping_1.1.0     jquerylib_0.1.4      
+    #> [19] abind_1.4-8           cli_3.6.6             rlang_1.3.0          
+    #> [22] XVector_0.52.0        cachem_1.1.0          DelayedArray_0.38.2  
+    #> [25] yaml_2.3.12           otel_0.3.0            S4Arrays_1.12.1      
+    #> [28] tools_4.6.2           beachmat_2.28.0       dplyr_1.2.1          
+    #> [31] ggplot2_4.0.5         BiocGenerics_0.58.1   reticulate_1.47.0    
+    #> [34] vctrs_0.7.3           R6_2.6.1              png_0.1-9            
+    #> [37] matrixStats_1.5.0     stats4_4.6.2          lifecycle_1.0.5      
+    #> [40] S4Vectors_0.50.3      fs_2.1.0              IRanges_2.46.0       
+    #> [43] ragg_1.5.2            pkgconfig_2.0.3       desc_1.4.3           
+    #> [46] pkgdown_2.2.1         pillar_1.11.1         bslib_0.12.0         
+    #> [49] gtable_0.3.6          data.table_1.18.6.1   glue_1.8.1           
+    #> [52] Rcpp_1.1.2            systemfonts_1.3.5     xfun_0.63            
+    #> [55] tibble_3.3.1          tidyselect_1.2.1      MatrixGenerics_1.24.0
+    #> [58] knitr_1.52            farver_2.1.2          htmltools_0.5.9      
+    #> [61] rmarkdown_2.32        compiler_4.6.2        S7_1.0.0

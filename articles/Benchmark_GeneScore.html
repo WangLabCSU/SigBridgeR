@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">SigBridgeR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -48,7 +48,7 @@
     <li><a class="dropdown-item" href="../articles/Benchmark_GeneScore.html"><span class="fa fa-chart-line"></span> Benchmark Methods - Gene Set Scoring</a></li>
     <li><a class="dropdown-item" href="../articles/Benchmark_Memory.html"><span class="fa fa-clock"></span> Benchmark Methods - Time and Memory</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="../articles/Extending_ScreenMethod.html"><span class="fa fa-code-branch"></span> Extending SigBridgeR with Custom Algorithm"</a></li>
+    <li><a class="dropdown-item" href="../articles/Extending_ScreenMethod.html"><span class="fa fa-code-branch"></span> Extending SigBridgeR with Custom Algorithm</a></li>
     <li><a class="dropdown-item" href="../articles/Extending_Seurat.html"><span class="fa fa-code-branch"></span> Extend Seurat Preprocessing Pipeline (Deprecated)</a></li>
     <li><a class="dropdown-item" href="../articles/Extending_Annotation.html"><span class="fa fa-code-branch"></span> Extend Annotate Pipeline</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -116,21 +116,21 @@ the pathway activity expected from the phenotype.</p>
 <tr class="odd">
 <td><code>"ssGSEA"</code></td>
 <td>
-<code><a href="https://rdrr.io/pkg/GSVA/man/ssgseaParam-class.html" class="external-link">GSVA::ssgseaParam()</a></code> + <code><a href="https://rdrr.io/pkg/GSVA/man/gsva.html" class="external-link">GSVA::gsva()</a></code>
+<code>GSVA::ssgseaParam()</code> + <code>GSVA::gsva()</code>
 </td>
 <td>Rank-based, returns gene sets by cells</td>
 </tr>
 <tr class="even">
 <td><code>"AUCell"</code></td>
 <td>
-<code><a href="https://rdrr.io/pkg/AUCell/man/AUCell_buildRankings.html" class="external-link">AUCell::AUCell_buildRankings()</a></code> +
-<code><a href="https://rdrr.io/pkg/AUCell/man/AUCell_calcAUC.html" class="external-link">AUCell::AUCell_calcAUC()</a></code>
+<code>AUCell::AUCell_buildRankings()</code> +
+<code>AUCell::AUCell_calcAUC()</code>
 </td>
 <td>AUC of the gene-set ranking</td>
 </tr>
 <tr class="odd">
 <td><code>"UCell"</code></td>
-<td><code><a href="https://rdrr.io/pkg/UCell/man/ScoreSignatures_UCell.html" class="external-link">UCell::ScoreSignatures_UCell()</a></code></td>
+<td><code>UCell::ScoreSignatures_UCell()</code></td>
 <td>Fast rank-based scores, transposed to the common layout</td>
 </tr>
 <tr class="even">

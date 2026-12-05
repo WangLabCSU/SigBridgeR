@@ -3,7 +3,7 @@
 Runs every screening method listed in a
 [BenchMemoryConfig](https://wanglabcsu.github.io/sigbridger/reference/BenchMemoryConfig.md)
 on the same data and measures its wall time and memory footprint with
-[`bench::mark()`](https://bench.r-lib.org/reference/mark.html).
+`bench::mark()`.
 
 ## Usage
 
@@ -36,15 +36,13 @@ BenchMemory(obj, ...)
 ## Value
 
 A `data.table` with one row per screening method per round. Each row
-contains the
-[`bench::mark()`](https://bench.r-lib.org/reference/mark.html) columns
-(`min`, `median`, `itr/sec`, `mem_alloc`, `n_itr`, `n_gc`, `total_time`,
-...), with `expression` replaced by the method name, plus `method_name`,
-`round`, `position`, `status`, `error`, `mem_peak_mb`, `rss_peak_mb` and
-`elapsed`. Successful measurements have `status = "ok"`; failed or
-timed-out measurements are kept with `status` set to `"error"` or
-`"timeout"` and `NA` memory metrics, while their benchmark columns are
-filled with `NA`.
+contains the `bench::mark()` columns (`min`, `median`, `itr/sec`,
+`mem_alloc`, `n_itr`, `n_gc`, `total_time`, ...), with `expression`
+replaced by the method name, plus `method_name`, `round`, `position`,
+`status`, `error`, `mem_peak_mb`, `rss_peak_mb` and `elapsed`.
+Successful measurements have `status = "ok"`; failed or timed-out
+measurements are kept with `status` set to `"error"` or `"timeout"` and
+`NA` memory metrics, while their benchmark columns are filled with `NA`.
 
 ## Details
 
@@ -67,7 +65,7 @@ single round.
 Three memory numbers are reported because they mean different things:
 
 - `mem_alloc` - bytes allocated during the run (allocation churn, from
-  [`bench::mark()`](https://bench.r-lib.org/reference/mark.html)).
+  `bench::mark()`).
 
 - `mem_peak_mb` - peak R heap high-water mark, from `gc(reset = TRUE)`.
 
@@ -94,8 +92,7 @@ noticeable startup time.
   full [`gc()`](https://rdrr.io/r/base/gc.html).
 
 - `min_iterations`, `max_iterations` (`1L`, `1L`): iteration bounds
-  passed to
-  [`bench::mark()`](https://bench.r-lib.org/reference/mark.html).
+  passed to `bench::mark()`.
 
 - `order` (`"random"`): `"random"` shuffles methods within each round
   using `seed` plus the round number; `"fixed"` keeps the given order.
@@ -104,8 +101,7 @@ noticeable startup time.
   measurement child.
 
 - `memory`, `filter_gc`, `check`, `min_time`, `relative`, `time_unit`:
-  forwarded to
-  [`bench::mark()`](https://bench.r-lib.org/reference/mark.html).
+  forwarded to `bench::mark()`.
 
 - `measure_rss` (`FALSE`): also record peak process RSS (Linux only).
 
@@ -122,7 +118,7 @@ noticeable startup time.
 
 [`BenchMemoryConfig()`](https://wanglabcsu.github.io/sigbridger/reference/BenchMemoryConfig.md),
 [`BenchMemoryConfigSet()`](https://wanglabcsu.github.io/sigbridger/reference/BenchMemoryConfigSet.md),
-[`bench::mark()`](https://bench.r-lib.org/reference/mark.html)
+`bench::mark()`
 
 Other Benchmark:
 [`BenchAcc()`](https://wanglabcsu.github.io/sigbridger/reference/BenchAcc.md),

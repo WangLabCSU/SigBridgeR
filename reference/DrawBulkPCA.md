@@ -13,7 +13,7 @@ from:
 - A right marginal density plot for PC2.
 
 - A central scatter plot with group-colored ellipses (via
-  [`ggforce::geom_mark_ellipse()`](https://ggforce.data-imaginist.com/reference/geom_mark_ellipse.html)).
+  `ggforce::geom_mark_ellipse()`).
 
 ## Usage
 

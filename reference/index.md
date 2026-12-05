@@ -40,6 +40,8 @@ Functions for preprocessing inputs.
   : Check whether a matrix looks like RNA-seq raw counts
 - [`IsSkewedDynamic()`](https://wanglabcsu.github.io/sigbridger/reference/IsSkewedDynamic.md)
   : Test Whether the Proportion of a Target Value Is Highly Skewed
+- [`SCDenorm()`](https://wanglabcsu.github.io/sigbridger/reference/SCDenorm.md)
+  : Recover a raw count matrix from a log-normalized one
 
 ## Result Integration & Visualization
 

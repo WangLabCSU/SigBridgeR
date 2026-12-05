@@ -17,7 +17,7 @@ before dispatching."><meta property="og:image" content="https://wanglabcsu.githu
 
     <a class="navbar-brand me-2" href="../index.html">SigBridgeR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,7 +38,7 @@ before dispatching."><meta property="og:image" content="https://wanglabcsu.githu
     <li><a class="dropdown-item" href="../articles/Benchmark_GeneScore.html"><span class="fa fa-chart-line"></span> Benchmark Methods - Gene Set Scoring</a></li>
     <li><a class="dropdown-item" href="../articles/Benchmark_Memory.html"><span class="fa fa-clock"></span> Benchmark Methods - Time and Memory</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="../articles/Extending_ScreenMethod.html"><span class="fa fa-code-branch"></span> Extending SigBridgeR with Custom Algorithm"</a></li>
+    <li><a class="dropdown-item" href="../articles/Extending_ScreenMethod.html"><span class="fa fa-code-branch"></span> Extending SigBridgeR with Custom Algorithm</a></li>
     <li><a class="dropdown-item" href="../articles/Extending_Seurat.html"><span class="fa fa-code-branch"></span> Extend Seurat Preprocessing Pipeline (Deprecated)</a></li>
     <li><a class="dropdown-item" href="../articles/Extending_Annotation.html"><span class="fa fa-code-branch"></span> Extend Annotate Pipeline</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -134,17 +134,17 @@ Default: <code>getFuncOption("verbose")</code>.</p></dd>
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>The score matrix of the wrapped backend, with gene sets in rows and
 cells in columns, except <code>"AUCell"</code>, which returns the
-<code><a href="https://rdrr.io/pkg/AUCell/man/AUCell_calcAUC.html" class="external-link">AUCell::AUCell_calcAUC()</a></code> object whose AUC matrix uses the same layout.</p>
+<code>AUCell::AUCell_calcAUC()</code> object whose AUC matrix uses the same layout.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>Expression values are always taken with <code><a href="https://satijalab.github.io/seurat-object/reference/Layers.html" class="external-link">SeuratObject::LayerData()</a></code>, so the
 backend receives a plain gene-by-cell matrix. Each backend then does its own
-housekeeping:</p><ul><li><p><code>ssGSEA</code> splits <code>...</code> between <code><a href="https://rdrr.io/pkg/GSVA/man/ssgseaParam-class.html" class="external-link">GSVA::ssgseaParam()</a></code> and <code><a href="https://rdrr.io/pkg/GSVA/man/gsva.html" class="external-link">GSVA::gsva()</a></code>;</p></li>
-<li><p><code>AUCell</code> splits <code>...</code> between <code><a href="https://rdrr.io/pkg/AUCell/man/AUCell_buildRankings.html" class="external-link">AUCell::AUCell_buildRankings()</a></code> and
-<code><a href="https://rdrr.io/pkg/AUCell/man/AUCell_calcAUC.html" class="external-link">AUCell::AUCell_calcAUC()</a></code>, and builds the rankings with
+housekeeping:</p><ul><li><p><code>ssGSEA</code> splits <code>...</code> between <code>GSVA::ssgseaParam()</code> and <code>GSVA::gsva()</code>;</p></li>
+<li><p><code>AUCell</code> splits <code>...</code> between <code>AUCell::AUCell_buildRankings()</code> and
+<code>AUCell::AUCell_calcAUC()</code>, and builds the rankings with
 <code>plotStats = FALSE</code>;</p></li>
-<li><p><code>UCell</code> passes everything to <code><a href="https://rdrr.io/pkg/UCell/man/ScoreSignatures_UCell.html" class="external-link">UCell::ScoreSignatures_UCell()</a></code> with
+<li><p><code>UCell</code> passes everything to <code>UCell::ScoreSignatures_UCell()</code> with
 <code>name = ""</code> so that gene-set names stay untouched, then transposes the
 cell-by-gene-set result;</p></li>
 <li><p><code>AddModuleScore</code> keeps only the genes present in <code>assay</code>, drops the gene

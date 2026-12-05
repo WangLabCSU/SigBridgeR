@@ -16,10 +16,10 @@ Workflow:
 
 3.  For multiple models: computes consensus annotations and uncertainty
     metrics (consensus proportion, entropy) via
-    [`mLLMCelltype::interactive_consensus_annotation()`](https://cafferychen777.github.io/mLLMCelltype/reference/interactive_consensus_annotation.html).
+    `mLLMCelltype::interactive_consensus_annotation()`.
 
 4.  For single model: uses direct annotation via
-    [`mLLMCelltype::annotate_cell_types()`](https://cafferychen777.github.io/mLLMCelltype/reference/annotate_cell_types.html).
+    `mLLMCelltype::annotate_cell_types()`.
 
 5.  Adds results as metadata columns to the Seurat object.
 
@@ -118,10 +118,8 @@ mLLMCelltypeAnnotate(
   - Alibaba: `"qwen-max"`, `"qwen-plus"`, etc.
 
   For single-model mode (`length(models) == 1`), only the first model is
-  used via
-  [`mLLMCelltype::annotate_cell_types()`](https://cafferychen777.github.io/mLLMCelltype/reference/annotate_cell_types.html).
-  Must be provided. Default:
-  [`character()`](https://rdrr.io/r/base/character.html).
+  used via `mLLMCelltype::annotate_cell_types()`. Must be provided.
+  Default: [`character()`](https://rdrr.io/r/base/character.html).
 
 - api_keys:
 
@@ -147,8 +145,7 @@ mLLMCelltypeAnnotate(
 - debug:
 
   Logical. Whether to enable debug output from
-  [`mLLMCelltype::annotate_cell_types()`](https://cafferychen777.github.io/mLLMCelltype/reference/annotate_cell_types.html).
-  Default: `FALSE`.
+  `mLLMCelltype::annotate_cell_types()`. Default: `FALSE`.
 
 - base_urls:
 
@@ -235,8 +232,7 @@ inputs are annotated as `Seurat` objects and returned as such.
 
 ## See also
 
-[`annotate_cell_types`](https://cafferychen777.github.io/mLLMCelltype/reference/annotate_cell_types.html),
-[`interactive_consensus_annotation`](https://cafferychen777.github.io/mLLMCelltype/reference/interactive_consensus_annotation.html)
+`annotate_cell_types`, `interactive_consensus_annotation`
 
 Other Single_Cell_Annotation_Method:
 [`CellTypistAnnotate()`](https://wanglabcsu.github.io/sigbridger/reference/CellTypistAnnotate.md),

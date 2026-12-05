@@ -50,17 +50,12 @@ BenchGeneScore(
   and split automatically over the two stages when a method needs two
   calls:
 
-  - `"ssGSEA"`:
-    [`GSVA::ssgseaParam()`](https://rdrr.io/pkg/GSVA/man/ssgseaParam-class.html)
-    and [`GSVA::gsva()`](https://rdrr.io/pkg/GSVA/man/gsva.html);
+  - `"ssGSEA"`: `GSVA::ssgseaParam()` and `GSVA::gsva()`;
 
-  - `"AUCell"`:
-    [`AUCell::AUCell_buildRankings()`](https://rdrr.io/pkg/AUCell/man/AUCell_buildRankings.html)
-    and
-    [`AUCell::AUCell_calcAUC()`](https://rdrr.io/pkg/AUCell/man/AUCell_calcAUC.html);
+  - `"AUCell"`: `AUCell::AUCell_buildRankings()` and
+    `AUCell::AUCell_calcAUC()`;
 
-  - `"UCell"`:
-    [`UCell::ScoreSignatures_UCell()`](https://rdrr.io/pkg/UCell/man/ScoreSignatures_UCell.html);
+  - `"UCell"`: `UCell::ScoreSignatures_UCell()`;
 
   - `"AddModuleScore"`:
     [`Seurat::AddModuleScore()`](https://satijalab.org/seurat/reference/AddModuleScore.html).
@@ -151,7 +146,7 @@ pathways <- list(
   Second = paste0("Gene", 6:10)
 )
 scores <- try(BenchGeneScore(obj, pathways, method = "ssGSEA", verbose = FALSE)) # require GSVA
-#> ℹ 100 nonzeros (less than 2^31) and 0.00% sparsity
-#> ! Input expression data is sparse, but the ssGSEA algorithm does not deal with sparsity in any specific way, and data will be converted into a dense matrix format
+#> Error in BenchGeneScore(obj, pathways, method = "ssGSEA", verbose = FALSE) : 
+#>   The package "GSVA" is required.
 # }
 ```

@@ -13,7 +13,7 @@ while it runs, and it is killed when bench_config$timeout_sec is exceeded."><met
 
     <a class="navbar-brand me-2" href="../index.html">SigBridgeR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">4.0.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -34,7 +34,7 @@ while it runs, and it is killed when bench_config$timeout_sec is exceeded."><met
     <li><a class="dropdown-item" href="../articles/Benchmark_GeneScore.html"><span class="fa fa-chart-line"></span> Benchmark Methods - Gene Set Scoring</a></li>
     <li><a class="dropdown-item" href="../articles/Benchmark_Memory.html"><span class="fa fa-clock"></span> Benchmark Methods - Time and Memory</a></li>
     <li><hr class="dropdown-divider"></li>
-    <li><a class="dropdown-item" href="../articles/Extending_ScreenMethod.html"><span class="fa fa-code-branch"></span> Extending SigBridgeR with Custom Algorithm"</a></li>
+    <li><a class="dropdown-item" href="../articles/Extending_ScreenMethod.html"><span class="fa fa-code-branch"></span> Extending SigBridgeR with Custom Algorithm</a></li>
     <li><a class="dropdown-item" href="../articles/Extending_Seurat.html"><span class="fa fa-code-branch"></span> Extend Seurat Preprocessing Pipeline (Deprecated)</a></li>
     <li><a class="dropdown-item" href="../articles/Extending_Annotation.html"><span class="fa fa-code-branch"></span> Extend Annotate Pipeline</a></li>
     <li><hr class="dropdown-divider"></li>
@@ -62,7 +62,7 @@ while it runs, and it is killed when bench_config$timeout_sec is exceeded."><met
     </div>
 
     <div class="ref-description section level2">
-    <p>Runs <code>method_name</code> once inside <code><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">bench::mark()</a></code> in an isolated
+    <p>Runs <code>method_name</code> once inside <code>bench::mark()</code> in an isolated
 <code><a href="https://callr.r-lib.org/reference/r_bg.html" class="external-link">callr::r_bg()</a></code> child and returns a one-row table with the timing and
 memory metrics. The parent supervises the child: its pipes are drained
 while it runs, and it is killed when <code>bench_config$timeout_sec</code> is exceeded.</p>
@@ -89,7 +89,7 @@ while it runs, and it is killed when <code>bench_config$timeout_sec</code> is ex
 <dd><p>A <a href="BenchMemoryConfig.html">BenchMemoryConfig</a> object supplying <code>label_type</code>,
 <code>phenotype_class</code> and the <code>bench_config</code> controls (<code>seed</code>, <code>set_threads</code>,
 <code>measure_rss</code>, <code>on_failure</code>, <code>timeout_sec</code>, and the arguments forwarded to
-<code><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">bench::mark()</a></code>).</p></dd>
+<code>bench::mark()</code>).</p></dd>
 
 
 <dt id="arg-method-name">method_name<a class="anchor" aria-label="anchor" href="#arg-method-name"></a></dt>
@@ -121,7 +121,7 @@ the child, but in the parent.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A one-row <code>data.table</code>: the <code><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">bench::mark()</a></code> columns, with
+    <p>A one-row <code>data.table</code>: the <code>bench::mark()</code> columns, with
 <code>expression</code> replaced by <code>method_name</code>, plus <code>method_name</code>, <code>round</code>,
 <code>position</code>, <code>status</code>, <code>error</code>, <code>mem_peak_mb</code>, <code>rss_peak_mb</code> and <code>elapsed</code>
 (total wall-clock seconds of the child run).</p>
@@ -129,7 +129,7 @@ the child, but in the parent.</p></dd>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The child sets the configured seed and threads, loads the inputs from
-<code>tmp_dir</code>, and runs <code><a href="Screen.html">Screen()</a></code> through <code><a href="https://bench.r-lib.org/reference/mark.html" class="external-link">bench::mark()</a></code>. It returns the mark
+<code>tmp_dir</code>, and runs <code><a href="Screen.html">Screen()</a></code> through <code>bench::mark()</code>. It returns the mark
 result together with the R heap peak (<code><a href="bench_heap_used_mb.html">bench_heap_used_mb()</a></code>) and, when
 <code>measure_rss</code> is enabled, the process RSS peak (`bench_peak_rss_mb()“).</p>
 <p>Failure and timeout are handled according to <code>on_failure</code>: <code>"stop"</code> aborts,
