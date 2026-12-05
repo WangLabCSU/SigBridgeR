@@ -327,7 +327,7 @@ Rcpp::List unscale_selected(std::shared_ptr<const Mat> mat, bool by_col,
   std::vector<std::uint8_t> ok(n, 1);
 
   Rcpp::checkUserInterrupt();
-  const int used = tatami::parallelize(
+  tatami::parallelize(
       [&](int thread, int start, int length) {
         Reader rd(mat, by_col);
         Cell cell;
@@ -373,7 +373,7 @@ Rcpp::List unscale_selected(std::shared_ptr<const Mat> mat, bool by_col,
   Rcpp::checkUserInterrupt();
 
   size_t total = 0;
-  for (int t = 0; t < used; ++t)
+  for (int t = 0; t < workers; ++t)
     total += chunks[t].i.size();
 
   std::vector<double> ox;
@@ -383,7 +383,7 @@ Rcpp::List unscale_selected(std::shared_ptr<const Mat> mat, bool by_col,
   p.reserve(static_cast<size_t>(n) + 1);
   p.push_back(0);
   int offset = 0;
-  for (int t = 0; t < used; ++t) {
+  for (int t = 0; t < workers; ++t) {
     const auto &chunk = chunks[t];
     for (size_t j = 1; j < chunk.p.size(); ++j)
       p.push_back(offset + chunk.p[j]);
