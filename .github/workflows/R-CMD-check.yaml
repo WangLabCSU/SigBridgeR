@@ -168,3 +168,29 @@ jobs:
           upload-snapshots: true
           build_args: 'c("--no-manual","--compact-vignettes=gs+qpdf")'
           args: ${{ needs.setup-matrix.outputs.check-args }}
+
+      - name: Print install log on failure
+        if: always()
+        shell: bash
+        run: |
+          logs=$(find . -type f -name '00install.out' -print)
+
+          if [ -z "$logs" ]; then
+            echo "No 00install.out found."
+            exit 0
+          fi
+
+          while IFS= read -r file; do
+            echo "::group::${file}"
+            tail -n 500 "$file" || true
+            echo "::endgroup::"
+          done <<< "$logs"
+
+      - name: Upload install log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r-install-log-${{ matrix.config.os }}-${{ matrix.config.r }}
+          path: check/**/00install.out
+          if-no-files-found: ignore
+          retention-days: 7

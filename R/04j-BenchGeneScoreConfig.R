@@ -118,11 +118,10 @@ BenchGeneScoreConfigSet <- function(
 ) {
   arg_names <- rlang::fn_fmls_names()
   # cpp
-  dots <- resolve_param_case(
+  dots <- resolve_param_case0(
     dots = list(...),
     canonical = arg_names,
-    env = rlang::current_env(),
-    lower_inner = FALSE
+    env = rlang::current_env()
   )
 
   method <- rlang::arg_match(method)

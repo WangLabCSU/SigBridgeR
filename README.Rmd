@@ -21,7 +21,7 @@ knitr::opts_chunk$set(
 
 <!-- badges: start -->
 [![version4:beta](https://img.shields.io/badge/version4-beta-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
-[![Devel_version](https://img.shields.io/badge/devel%20version-4.0.0-orange.svg)](https://github.com/WangLabCSU/SigBridgeR)
+[![Devel_version](https://img.shields.io/badge/devel%20version-4.0.1-orange.svg)](https://github.com/WangLabCSU/SigBridgeR)
 [![version3:stable](https://img.shields.io/badge/version3-stable-green.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 [![version3_version](https://img.shields.io/badge/version3-3.8.5-blue.svg)](https://github.com/WangLabCSU/SigBridgeR/tree/version3)
 [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-8A2BE2)](https://deepwiki.com/WangLabCSU/SigBridgeR)
@@ -63,14 +63,15 @@ data, performing as a bridge to existing tools.
 
 ## 🔧 Installatation
 
-We recommend installing the stable branch `version3` from GitHub .
+1.  Install the development version 4 from GitHub (Recommended):
 
-1. Install stable version 3.x (branch `version3`):
+```r
+pak::pak("WangLabCSU/SigBridgeR")
+```
 
-```{r}
-#| label: installation_legacy
-#| eval: false
+2. Install stable version 3.x (branch `version3`):
 
+```r
 if (!requireNamespace("pak")) {
   install.packages(
     "pak",
@@ -85,22 +86,10 @@ if (!requireNamespace("pak")) {
 pak::pak("WangLabCSU/SigBridgeR@version3")
 ```
 
-2.  Install from r-universe:
+3.  Install from r-universe:
 
-```{r}
-#| label: installation_runiverse
-#| eval: false
-
+```r
 install.packages("SigBridgeR", repos = "https://wanglabcsu.r-universe.dev")
-```
-
-3.  Install the development version 4 (beta) from GitHub:
-
-```{r}
-#| label: installation
-#| eval: false
-
-pak::pak("WangLabCSU/SigBridgeR")
 ```
 
 **unnecessary but recommended**:

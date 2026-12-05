@@ -291,14 +291,14 @@ p <- Seurat::SpatialDimPlot(
   ggplot2::theme(legend.position = "none")
 
 # ggplot2::ggsave(
-#   "vignettes/example_figures/spatial_dim_plot.png",
+#   "example_figures/spatial_dim_plot.png",
 #   p,
 #   width = 14,
 #   height = 7
 # )
 ```
 
-[![spatial_dim_plot](example_figures/spatial_dim_plot.png){fig-align="center" width="700"}]((https://github.com/WangLabCSU/SigBridgeR/blob/main/vignettes/example_figures/spatial_dim_plot.png))
+[![spatial_dim_plot](example_figures/spatial_dim_plot.png){fig-align="center" width="700"}](https://github.com/WangLabCSU/SigBridgeR/blob/main/vignettes/example_figures/spatial_dim_plot.png)
 
 To visualize the cellular composition of Positive cells:
 
@@ -312,14 +312,14 @@ p2 <- Seurat::SpatialDimPlot(
 )
 
 # ggplot2::ggsave(
-#   "vignettes/example_figures/mllmcelltype_spatial.png",
+#   "example_figures/mllmcelltype_spatial.png",
 #   p2,
 #   width = 14,
 #   height = 7
 # )
 ```
 
-[![mllmcelltype_spatial](example_figures/mllmcelltype_spatial.png){fig-align="center" width="700"}]((https://github.com/WangLabCSU/SigBridgeR/blob/main/vignettes/example_figures/mllmcelltype_spatial.png))
+[![mllmcelltype_spatial](example_figures/mllmcelltype_spatial.png){fig-align="center" width="700"}](https://github.com/WangLabCSU/SigBridgeR/blob/main/vignettes/example_figures/mllmcelltype_spatial.png)
 
 To statistically assess the composition of Positive cells, you can do the following:
 

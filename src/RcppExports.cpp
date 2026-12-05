@@ -263,6 +263,91 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// setup_parallel_executor
+SEXP setup_parallel_executor(SEXP executor);
+RcppExport SEXP _SigBridgeR_setup_parallel_executor(SEXP executorSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type executor(executorSEXP);
+    rcpp_result_gen = Rcpp::wrap(setup_parallel_executor(executor));
+    return rcpp_result_gen;
+END_RCPP
+}
+// first_two_cpp
+Rcpp::NumericMatrix first_two_cpp(SEXP x, bool by_col, int max_cells);
+RcppExport SEXP _SigBridgeR_first_two_cpp(SEXP xSEXP, SEXP by_colSEXP, SEXP max_cellsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type x(xSEXP);
+    Rcpp::traits::input_parameter< bool >::type by_col(by_colSEXP);
+    Rcpp::traits::input_parameter< int >::type max_cells(max_cellsSEXP);
+    rcpp_result_gen = Rcpp::wrap(first_two_cpp(x, by_col, max_cells));
+    return rcpp_result_gen;
+END_RCPP
+}
+// select_base_cpp
+Rcpp::NumericVector select_base_cpp(SEXP x, bool by_col, Rcpp::NumericVector bases, Rcpp::NumericVector conts, double cutoff, bool reg, bool f16);
+RcppExport SEXP _SigBridgeR_select_base_cpp(SEXP xSEXP, SEXP by_colSEXP, SEXP basesSEXP, SEXP contsSEXP, SEXP cutoffSEXP, SEXP regSEXP, SEXP f16SEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type x(xSEXP);
+    Rcpp::traits::input_parameter< bool >::type by_col(by_colSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type bases(basesSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type conts(contsSEXP);
+    Rcpp::traits::input_parameter< double >::type cutoff(cutoffSEXP);
+    Rcpp::traits::input_parameter< bool >::type reg(regSEXP);
+    Rcpp::traits::input_parameter< bool >::type f16(f16SEXP);
+    rcpp_result_gen = Rcpp::wrap(select_base_cpp(x, by_col, bases, conts, cutoff, reg, f16));
+    return rcpp_result_gen;
+END_RCPP
+}
+// unscale_cpp
+Rcpp::List unscale_cpp(SEXP x, bool by_col, double base, double cont, double cutoff, bool reg, bool f16, bool rint, bool drop);
+RcppExport SEXP _SigBridgeR_unscale_cpp(SEXP xSEXP, SEXP by_colSEXP, SEXP baseSEXP, SEXP contSEXP, SEXP cutoffSEXP, SEXP regSEXP, SEXP f16SEXP, SEXP rintSEXP, SEXP dropSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type x(xSEXP);
+    Rcpp::traits::input_parameter< bool >::type by_col(by_colSEXP);
+    Rcpp::traits::input_parameter< double >::type base(baseSEXP);
+    Rcpp::traits::input_parameter< double >::type cont(contSEXP);
+    Rcpp::traits::input_parameter< double >::type cutoff(cutoffSEXP);
+    Rcpp::traits::input_parameter< bool >::type reg(regSEXP);
+    Rcpp::traits::input_parameter< bool >::type f16(f16SEXP);
+    Rcpp::traits::input_parameter< bool >::type rint(rintSEXP);
+    Rcpp::traits::input_parameter< bool >::type drop(dropSEXP);
+    rcpp_result_gen = Rcpp::wrap(unscale_cpp(x, by_col, base, cont, cutoff, reg, f16, rint, drop));
+    return rcpp_result_gen;
+END_RCPP
+}
+// denormalize_cpp
+Rcpp::List denormalize_cpp(SEXP x, bool by_col, Rcpp::IntegerVector group_id, Rcpp::NumericVector bases, Rcpp::NumericVector conts, bool fit_auto, bool auto_fallback, Rcpp::Function auto_fit, double cutoff, bool reg, bool f16, bool rint, bool drop, int nthreads, double nnz_hint);
+RcppExport SEXP _SigBridgeR_denormalize_cpp(SEXP xSEXP, SEXP by_colSEXP, SEXP group_idSEXP, SEXP basesSEXP, SEXP contsSEXP, SEXP fit_autoSEXP, SEXP auto_fallbackSEXP, SEXP auto_fitSEXP, SEXP cutoffSEXP, SEXP regSEXP, SEXP f16SEXP, SEXP rintSEXP, SEXP dropSEXP, SEXP nthreadsSEXP, SEXP nnz_hintSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP >::type x(xSEXP);
+    Rcpp::traits::input_parameter< bool >::type by_col(by_colSEXP);
+    Rcpp::traits::input_parameter< Rcpp::IntegerVector >::type group_id(group_idSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type bases(basesSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type conts(contsSEXP);
+    Rcpp::traits::input_parameter< bool >::type fit_auto(fit_autoSEXP);
+    Rcpp::traits::input_parameter< bool >::type auto_fallback(auto_fallbackSEXP);
+    Rcpp::traits::input_parameter< Rcpp::Function >::type auto_fit(auto_fitSEXP);
+    Rcpp::traits::input_parameter< double >::type cutoff(cutoffSEXP);
+    Rcpp::traits::input_parameter< bool >::type reg(regSEXP);
+    Rcpp::traits::input_parameter< bool >::type f16(f16SEXP);
+    Rcpp::traits::input_parameter< bool >::type rint(rintSEXP);
+    Rcpp::traits::input_parameter< bool >::type drop(dropSEXP);
+    Rcpp::traits::input_parameter< int >::type nthreads(nthreadsSEXP);
+    Rcpp::traits::input_parameter< double >::type nnz_hint(nnz_hintSEXP);
+    rcpp_result_gen = Rcpp::wrap(denormalize_cpp(x, by_col, group_id, bases, conts, fit_auto, auto_fallback, auto_fit, cutoff, reg, f16, rint, drop, nthreads, nnz_hint));
+    return rcpp_result_gen;
+END_RCPP
+}
 // weighted_vote_cpp
 CharacterVector weighted_vote_cpp(CharacterMatrix vote_data, NumericVector weights, int ties_method);
 RcppExport SEXP _SigBridgeR_weighted_vote_cpp(SEXP vote_dataSEXP, SEXP weightsSEXP, SEXP ties_methodSEXP) {
@@ -397,6 +482,19 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// resolve_param_case0
+Rcpp::List resolve_param_case0(const Rcpp::List& dots, const Rcpp::CharacterVector& canonical, Rcpp::Environment env);
+RcppExport SEXP _SigBridgeR_resolve_param_case0(SEXP dotsSEXP, SEXP canonicalSEXP, SEXP envSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const Rcpp::List& >::type dots(dotsSEXP);
+    Rcpp::traits::input_parameter< const Rcpp::CharacterVector& >::type canonical(canonicalSEXP);
+    Rcpp::traits::input_parameter< Rcpp::Environment >::type env(envSEXP);
+    rcpp_result_gen = Rcpp::wrap(resolve_param_case0(dots, canonical, env));
+    return rcpp_result_gen;
+END_RCPP
+}
 
 static const R_CallMethodDef CallEntries[] = {
     {"_SigBridgeR_aggregate_dup_cols_cpp", (DL_FUNC) &_SigBridgeR_aggregate_dup_cols_cpp, 4},
@@ -420,6 +518,11 @@ static const R_CallMethodDef CallEntries[] = {
     {"_SigBridgeR_gtf_file_to_gene_length", (DL_FUNC) &_SigBridgeR_gtf_file_to_gene_length, 3},
     {"_SigBridgeR_r_gtf_lines_to_gene_length", (DL_FUNC) &_SigBridgeR_r_gtf_lines_to_gene_length, 3},
     {"_SigBridgeR_is_counts_matrix_cpp", (DL_FUNC) &_SigBridgeR_is_counts_matrix_cpp, 4},
+    {"_SigBridgeR_setup_parallel_executor", (DL_FUNC) &_SigBridgeR_setup_parallel_executor, 1},
+    {"_SigBridgeR_first_two_cpp", (DL_FUNC) &_SigBridgeR_first_two_cpp, 3},
+    {"_SigBridgeR_select_base_cpp", (DL_FUNC) &_SigBridgeR_select_base_cpp, 7},
+    {"_SigBridgeR_unscale_cpp", (DL_FUNC) &_SigBridgeR_unscale_cpp, 9},
+    {"_SigBridgeR_denormalize_cpp", (DL_FUNC) &_SigBridgeR_denormalize_cpp, 15},
     {"_SigBridgeR_weighted_vote_cpp", (DL_FUNC) &_SigBridgeR_weighted_vote_cpp, 3},
     {"_SigBridgeR_find_diff_in_2_lists", (DL_FUNC) &_SigBridgeR_find_diff_in_2_lists, 2},
     {"_SigBridgeR_IsSkewedDynamic_cpp", (DL_FUNC) &_SigBridgeR_IsSkewedDynamic_cpp, 4},
@@ -431,6 +534,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_SigBridgeR_modify_list2", (DL_FUNC) &_SigBridgeR_modify_list2, 2},
     {"_SigBridgeR_normalize_metric", (DL_FUNC) &_SigBridgeR_normalize_metric, 2},
     {"_SigBridgeR_resolve_param_case", (DL_FUNC) &_SigBridgeR_resolve_param_case, 4},
+    {"_SigBridgeR_resolve_param_case0", (DL_FUNC) &_SigBridgeR_resolve_param_case0, 3},
     {NULL, NULL, 0}
 };
 

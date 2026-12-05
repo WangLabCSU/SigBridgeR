@@ -40,6 +40,7 @@ reference:
           - GetGeneLength
           - IsCountsMatrix
           - IsSkewedDynamic
+          - SCDenorm
 
     - title: Result Integration & Visualization
       desc: >
@@ -268,7 +269,7 @@ navbar:
 
                 - text: -------
 
-                - text: Extending SigBridgeR with Custom Algorithm"
+                - text: Extending SigBridgeR with Custom Algorithm
                   icon: fa-code-branch
                   href: articles/Extending_ScreenMethod.html
 
