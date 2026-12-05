@@ -2225,8 +2225,8 @@ diagram to see the situation.
 
     venn
 
-[<img src="vignettes/example_figures/venn.png" data-fig-align="center"
-width="600" alt="venn" />](vignettes/example_figures/venn.png)
+[<img src="example_figures/venn.png" data-fig-align="center" width="600"
+alt="venn" />](example_figures/venn.png)
 
 When there are too many sets, the visualization effect of the Venn
 diagram is not very good. We can use a set plot instead. Only positive
@@ -2251,14 +2251,14 @@ cells are shown in the set plot.
     # 6 LP_SGL          <chr [1]>      233
 
     # ggplot2::ggsave(
-    #   "vignettes/vignettes/example_figures/upset.png",
+    #   "example_figures/upset.png",
     #   plot = upset$plot,
     #   width = 10,
     #   height = 10
     # )
 
-[<img src="vignettes/example_figures/upset.png" data-fig-align="center"
-width="600" alt="upset" />](vignettes/example_figures/upset.png)
+[<img src="example_figures/upset.png" data-fig-align="center" width="600"
+alt="upset" />](example_figures/upset.png)
 
 A bar chart showing proportions can also be used to examine the
 screening results. Since the example data does not have sample metadata,
@@ -2287,14 +2287,14 @@ we have created a fictional `Sample` column.
     # Creating plots for 6 screen types...
 
     # ggplot2::ggsave(
-    #   "vignettes/vignettes/example_figures/fraction.png",
+    #   "example_figures/fraction.png",
     #   plot = fraction_list$combined_plot,
     #   width = 10,
     #   height = 10
     # )
 
-[<img src="vignettes/example_figures/fraction.png"
-data-fig-align="center" width="600" alt="fraction" />](vignettes/example_figures/fraction.png)
+[<img src="example_figures/fraction.png" data-fig-align="center"
+width="600" alt="fraction" />](example_figures/fraction.png)
 
 As you see, the `label_type`s set in function `Screen` are shown in the
 legend of each plot.
@@ -2303,22 +2303,22 @@ The `fraction_list` contains the statistical data and charts for each
 screening algorithm. The title of each plot will be appended with the
 method name as an identifier.
 
-fraction\_list  
-|– stats  
-| |– scissor  
-| |– scAB  
-| |– scPAS  
-| |– scPP  
-| |– DEGAS  
-| -- LP\_SGL  
-|– plots  
-| |– scissor  
-| |– scAB  
-| |– scPAS  
-| |– scPP  
-| |– DEGAS  
-| -- LP\_SGL  
--- combined\_plot \# show 6 plots in one plot
+    fraction_list\
+        |-- stats\
+        |       |-- scissor\
+        |       |-- scAB\
+        |       |-- scPAS\
+        |       |-- scPP   \
+        |       |-- DEGAS\
+        |       \-- LP_SGL\
+        |-- plots\
+        |       |-- scissor\
+        |       |-- scAB\
+        |       |-- scPAS\
+        |       |-- scPP\
+        |       |-- DEGAS\
+        |       \-- LP_SGL\
+        \-- combined_plot # show 6 plots in one plot
 
 UMAP is the most commonly used type of plot in academic literature.
 
@@ -2380,14 +2380,14 @@ UMAP is the most commonly used type of plot in academic literature.
     umaps
 
     # ggplot2::ggsave(
-    #      "vignettes/vignettes/example_figures/umaps.png",
+    #      "example_figures/umaps.png",
     #      plot = umaps,
     #      width = 10,
     #      height = 10
     # )
 
-[<img src="vignettes/example_figures/umaps.png" data-fig-align="center"
-width="600" alt="umaps" />](vignettes/example_figures/umaps.png)
+[<img src="example_figures/umaps.png" data-fig-align="center" width="600"
+alt="umaps" />](example_figures/umaps.png)
 
 All the analysis has been completed, and we can save the data for future
 use.

@@ -271,14 +271,14 @@ Let’s first see the spatial position of the Positive cells.
       ggplot2::theme(legend.position = "none")
 
     # ggplot2::ggsave(
-    #   "vignettes/example_figures/spatial_dim_plot.png",
+    #   "example_figures/spatial_dim_plot.png",
     #   p,
     #   width = 14,
     #   height = 7
     # )
 
 [<img src="example_figures/spatial_dim_plot.png" data-fig-align="center"
-width="700" alt="spatial_dim_plot" />]((https://github.com/WangLabCSU/SigBridgeR/blob/main/vignettes/example_figures/spatial_dim_plot.png))
+width="700" alt="spatial_dim_plot" />](https://github.com/WangLabCSU/SigBridgeR/blob/main/vignettes/example_figures/spatial_dim_plot.png)
 
 To visualize the cellular composition of Positive cells:
 
@@ -289,14 +289,14 @@ To visualize the cellular composition of Positive cells:
     )
 
     # ggplot2::ggsave(
-    #   "vignettes/example_figures/mllmcelltype_spatial.png",
+    #   "example_figures/mllmcelltype_spatial.png",
     #   p2,
     #   width = 14,
     #   height = 7
     # )
 
 [<img src="example_figures/mllmcelltype_spatial.png"
-data-fig-align="center" width="700" alt="mllmcelltype_spatial" />]((https://github.com/WangLabCSU/SigBridgeR/blob/main/vignettes/example_figures/mllmcelltype_spatial.png))
+data-fig-align="center" width="700" alt="mllmcelltype_spatial" />](https://github.com/WangLabCSU/SigBridgeR/blob/main/vignettes/example_figures/mllmcelltype_spatial.png)
 
 To statistically assess the composition of Positive cells, you can do
 the following:
