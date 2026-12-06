@@ -403,7 +403,7 @@ integrated_seu <- SCIntegrate(
 
     ## Finding anchors
 
-    ##  Found 213 anchors
+    ##  Found 211 anchors
 
     ## Merging dataset 1 into 2
 

@@ -222,7 +222,7 @@ or warnings, and as few notes as possible.
 ValidateScreenFunc(Foo)
 #> 
 #> ── Screening Function Validation ───────────────────────────────────────────────
-#> Start at 2026/12/05 01:32:36
+#> Start at 2026/12/06 01:35:57
 #> ✔ All input arguments explicitly specified
 #> ✔ Verbose control supported
 #>  Syntax: parameter 'label_type' may not be used
@@ -254,7 +254,7 @@ bad_fun <- function(x, save_path = "./analysis") {
 ValidateScreenFunc(bad_fun)
 #> 
 #> ── Screening Function Validation ───────────────────────────────────────────────
-#> Start at 2026/12/05 01:32:36
+#> Start at 2026/12/06 01:35:58
 #> ❯ Missing required arguments ... ERROR
 #>   More arguments should be added:
 #>   sc_data: A fully preprocessed Seurat object
