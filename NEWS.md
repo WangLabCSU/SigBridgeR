@@ -2,6 +2,21 @@
 
 ## NEW FEATURES
 
+* Added `SCDenom` with C++ denormalization helpers and supporting parameter handling via `resolve_param_case0()`.
+
+## BUG FIXES
+
+* Fixed a compilation error observed on Linux.
+* Corrected RNG scope and seed handling in C++ exports to ensure reproducible random number generation.
+
+## DOCUMENTATION
+
+* Added a BibTeX citation entry for Benard et al. (2026) PhenoMapR paper and updated citation information.
+
+# SigBridgeR 4.0.1
+
+## NEW FEATURES
+
 * Added `SCDenorm()`, which recovers a raw count matrix from a log-normalized one by reversing the log transform and the per-cell total-count scaling (scDenorm, GigaScience 2026). The scaling factor of each cell is inferred from its smallest distinct values; `method` selects the `"Top2"` or `"Reg"` estimator, and `rint`, `float16` and `cutoff` control integer recovery.
 * `SCDenorm()` resolves the transformation itself: `base = NULL` votes over `e`, no-log, `2` and `10` from up to 100 non-empty cells per group, `base = "auto"` fits base and constant by optimization, `"none"` skips the log step, and `cont` accepts a candidate vector (`c(1, 0.1, 0.01, 0.001, 0)`).
 * `SCDenorm()` accepts any `beachmat`-supported matrix (`dgCMatrix`, `DelayedMatrix`, base matrix), both orientations via `gxc`, per-group denormalization via `by` (e.g. `seu$orig.ident`), `drop_failed` for cells whose factor cannot be found, and `nthreads`-parallel cell-wise extraction.
